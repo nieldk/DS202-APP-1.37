@@ -14,13 +14,13 @@
 #include "I2C.h"
 
                   
-/*------------------TP_CTL 信息包控制寄存器( 0x5C R/W )-------------------------
-bit7:   RD_FLAG   信息包读取标志位 [ =1 信息包已读取 ]
+/*------------------TP_CTL packet control register ( 0x5C R/W )-------------------------
+bit7:   RD_FLAG   packet read flag [ =1 packet has been read ]
 bit6~4: Reserved              
-bit3:   TP_DIS    触点报告禁止位   [ =0 触点报告正常，=1 禁止所有触点报告 ]
-bit2:   HOV_DIS   虚触点报告禁止位 [ =0 虚触点报告正常，=1 禁止虚触点报告 ]
+bit3:   TP_DIS    touch point report disable bit   [ =0 touch point report normal, =1 all touch point reports disabled ]
+bit2:   HOV_DIS   ghost point report disable bit [ =0 ghost point report normal, =1 ghost point report disabled ]
 bit1:   Reserved 
-bit0:   TP_ SORT  触点排序控制位   [ =0 按ID值升序排列，=1 按压力值降序排列 ]
+bit0:   TP_ SORT  touch point sort control bit   [ =0 ascending by ID, =1 descending by pressure ]
 ------------------------------------------------------------------------------*/
 
 #define TP_CTL      0x5C
@@ -29,11 +29,11 @@ bit0:   TP_ SORT  触点排序控制位   [ =0 按ID值升序排列，=1 按压力值降序排列 ]
 #define GESTURE_EN  0x6C
 
 /*******************************************************************************
-  触摸屏状态数据  CTP_Buf[] 数据定义  
+  touch screen state data  CTP_Buf[] data definition  
 +---------------------------------------+---------------------------------------+
-|           触摸板即时触摸数据          |           触摸板手势数据              |
+|           touch pad live touch data          |           touch pad gesture data              |
 +--------+--------+----------+----------+--------+--------+----------+----------+
-| TP状态 | 触摸ID | 触点 y值 | 触点 x值 | 手势码 | 手势ID |   x终值  |   y终值  |
+| TP state | touch ID | touch point y | touch point x | gesture code | gesture ID |   x end value  |   y end value  |
 +--------+--------+----------+----------+--------+--------+----------+----------+
 | Byte:0 | Byte:1 | Byte:2~3 | Byte:4~5 | Byte:6 | Byte:7 | Byte:8~9 |Byte:10~11| 
 +--------+--------+----------+----------+--------+--------+----------+----------+
@@ -47,8 +47,8 @@ u8  *TGk = (u8* )(CTP_Buf+6), *TGn = (u8* )(CTP_Buf+7);
 u16 *TEx = (u16*)(CTP_Buf+8), *TEy = (u16*)(CTP_Buf+10);
 
 /*******************************************************************************
-GESTURE_EN 手势能使寄存器( 0x1D R/W )
-bit0: 翻页，bit1: 滑动，bit2: 单击，bit3: 双击，bit4: 长按
+GESTURE_EN gesture enable register ( 0x1D R/W )
+bit0: page flip, bit1: slide, bit2: click, bit3: double click, bit4: long press
 *******************************************************************************/
 void Gesture_Enable(void)
 {
@@ -96,7 +96,7 @@ u16 Last_TPs   = 0;
 s16 Key_x, Key_y, End_x, End_y, Last_x, Last_y, Last_z;
 
 /******************************************************************************
-检测触摸屏手势操作                                          Return: Key Code
+detect touch screen gesture operations                                          Return: Key Code
 *******************************************************************************/
 u16 Touch_Motion(void)
 {
@@ -105,10 +105,10 @@ u16 Touch_Motion(void)
   
   if(menu.current==Oscillo){                          //page 1
     i = menu.menu_index[Oscillo];
-    index = PopMenu1_Base[i]+Cur_PopItem-1;           //当前子窗口选项
+    index = PopMenu1_Base[i]+Cur_PopItem-1;           //current sub-window option
   }
   
-//===============================有新的触摸动作===============================//  
+//===============================New touch action===============================//  
   if((Last_TPn != *TPn)){                    
     Last_TPn = *TPn;
     Last_TGn = *TGn;
@@ -120,18 +120,18 @@ u16 Touch_Motion(void)
     Motion   = 0;
   }
   
-//===============================同一触摸动作=================================//   
+//===============================Same touch action=================================//   
   else{ 
-    //+++++++++++++++++++++++++++++手指按下（滑动）+++++++++++++++++++++++++++//
+    //+++++++++++++++++++++++++++++finger down (slide)+++++++++++++++++++++++++++//
     if((Last_TPs == 1) ){                           
-      //-----------------------------向上滑动---------------------------------//
+      //-----------------------------slide up---------------------------------//
       if((*TPy > (Last_y+6*8)) && (fabs(*TPx-Last_x) < 3*16)){            
-                                                       //隐藏菜单时滑动
+                                                       //slide while the menu is hidden
         if((*TPy > (Last_y+8*8)) && (Drag_Cnt) && (menu.menu_flag == 0)){
           if((Last_x < 16*16)&&(Last_x > 6*16)&&(Last_y < 480)&&(Last_y > 160)){
             if((PopMenu3_Value[SYS_Standy]!=0) &&(PD_Cnt == 0)){ 
                 __Ctrl(B_LIGHT, PopMenu3_Value[SYS_BKLight]*10);
-                Ctrl(PM_CTRL, CHG_ACT);              //充电模式 LED长亮 
+                Ctrl(PM_CTRL, CHG_ACT);              //charge mode, LED steady on 
               }
             if(PopMenu1_Value[CH1_Vol]<Popmenu1_Limit1[CH1_Vol])
               PopMenu1_Value[CH1_Vol]++;
@@ -141,25 +141,25 @@ u16 Touch_Motion(void)
           }
           KeyCode = 0xFFFF;
         }
-                                                       //开启快速滑动
+                                                       //turn on fast sliding
         else if((!PopMenu3_Value[SYS_PosiSlide])&&(menu.current==Oscillo)
                 &&(Last_x<7*16)){          
           Vertical_Slide(add);
         }
-                                                       //一般滑动
+                                                       //ordinary slide
         else {
           KeyCode = K_UP;
         }
       }
       
-      //-----------------------------向下滑动---------------------------------//
+      //-----------------------------slide down---------------------------------//
       else if ((*TPy < (Last_y-6*8))&&(fabs(*TPx-Last_x)<640)) {    
-                                                       //全屏时滑动
+                                                       //slide in full screen
         if((*TPy < (Last_y-8*8)) &&(Drag_Cnt)&&(menu.menu_flag ==0) ){
           if((Last_x < 16*16)&&(Last_x > 6*16)&&(Last_y < 480)&&(Last_y > 160)){
             if((PopMenu3_Value[SYS_Standy]!=0) &&(PD_Cnt == 0)){ 
                 __Ctrl(B_LIGHT, PopMenu3_Value[SYS_BKLight]*10);
-                Ctrl(PM_CTRL, CHG_ACT);              //充电模式 LED长亮 
+                Ctrl(PM_CTRL, CHG_ACT);              //charge mode, LED steady on 
               }
             if(PopMenu1_Value[CH1_Vol]>PopMenu1_Limit2[CH1_Vol])
               PopMenu1_Value[CH1_Vol]--;
@@ -169,23 +169,23 @@ u16 Touch_Motion(void)
           }
           KeyCode = 0xFFFF;
         }
-                                                       //开启快速滑动
+                                                       //turn on fast sliding
         else if((!PopMenu3_Value[SYS_PosiSlide])&&(menu.current==Oscillo)
                 &&(Last_x<7*16)){          
           Vertical_Slide(dec);
         }
-                                                       //一般滑动
+                                                       //ordinary slide
         else {
           KeyCode = K_DOWN;
         }
       }  
       
-      //-----------------------------向右滑动---------------------------------//
+      //-----------------------------slide right---------------------------------//
       else if((About_Flag==0)&&(*TPx > (Last_x+4*16))&&(fabs(*TPy-Last_y)<640)){    
-                                                       //无子窗口右滑
+                                                       //no sub-window slide right
         if((*TPx > (Last_x+5*16))&&(Drag_Cnt)
            &&!(PopType & (LIST_POP|DAILOG_POP|FILE_POP)) ){   
-                                                       //翻页      
+                                                       //page flip      
           if((StdBy_Flag == 0)&&!(PopType & (LIST_POP|DAILOG_POP|FILE_POP))
              &&((Last_y < 16*16)&&(Last_y > 0)||(Last_y > 23*16))){
             if((menu.menu_flag == 1)){
@@ -203,17 +203,17 @@ u16 Touch_Motion(void)
             }
             KeyCode = 0xFFFF;
           }
-                                                       //改变当前选项参数
+                                                       //change the current option parameter
           else if(menu.menu_flag == 1){
             KeyCode = K_RIGHT;
           }
-                                                       //隐藏菜单右滑 快速操作
+                                                       //hidden menu slide right, quick operation
           else if((menu.menu_flag == 0)&&(*TPx > (Last_x+7*16))&&(Last_y < 23*16)
                   &&(Last_y > 16*16) ){
             if((PopMenu3_Value[SYS_Standy]!=0) &&(PD_Cnt == 0)){
-                                                       //唤醒省电模式
+                                                       //wake up from the power saving mode
               __Ctrl(B_LIGHT, PopMenu3_Value[SYS_BKLight]*10);
-              Ctrl(PM_CTRL, CHG_ACT);                //充电模式 LED长亮 
+              Ctrl(PM_CTRL, CHG_ACT);                //charge mode, LED steady on 
             }
             if(PopMenu1_Value[TIM_Base]<Popmenu1_Limit1[TIM_Base])
               PopMenu1_Value[TIM_Base]++;
@@ -223,19 +223,19 @@ u16 Touch_Motion(void)
             KeyCode = 0xFFFF;
           }
         } 
-                                                        //子窗口右滑 
+                                                        //sub-window slide right 
         else if ((PopType & (LIST_POP|DAILOG_POP|FILE_POP))&&(Last_y < 23*16)
                  &&(Last_y > 16*16))
           KeyCode = K_RIGHT;
-        Last_y = *TPy;                                  //左右滑动时忽略上下抖动
+        Last_y = *TPy;                                  //ignore vertical jitter while sliding left or right
       }
       
-      //-----------------------------向左滑动---------------------------------//        
+      //-----------------------------slide left---------------------------------//        
       else if((About_Flag==0)&&(*TPx < (Last_x-4*16))&&(fabs(*TPy-Last_y)<3*16)){           
-                                                        //无窗口左滑
+                                                        //no window slide left
         if((*TPx < (Last_x-5*16))&&(Drag_Cnt)
            &&!(PopType & (LIST_POP|DAILOG_POP|FILE_POP))){   
-                                                        //翻页 
+                                                        //page flip 
           if((StdBy_Flag == 0)&&!(PopType & (LIST_POP|DAILOG_POP|FILE_POP))
              &&((Last_y < 16*16)&&(Last_y > 0)||(Last_y > 23*16))){
             if(menu.menu_flag == 1){
@@ -252,17 +252,17 @@ u16 Touch_Motion(void)
               MenuCnt = 6000;      
             }
             KeyCode = 0xFFFF;
-          }                                             //改变当前选项参数
+          }                                             //change the current option parameter
           else if(menu.menu_flag == 1){
             KeyCode = K_LEFT;
           }
-                                                        //隐藏菜单左滑 快速操作
+                                                        //hidden menu slide left, quick operation
           else if((menu.menu_flag == 0)&&(*TPx < (Last_x-7*16))
                   &&(Last_y < 23*16)&&(Last_y > 16*16)){
             if((PopMenu3_Value[SYS_Standy]!=0) &&(PD_Cnt == 0)){
-                                                        //唤醒省电模式
+                                                        //wake up from the power saving mode
               __Ctrl(B_LIGHT, PopMenu3_Value[SYS_BKLight]*10);
-              Ctrl(PM_CTRL, CHG_ACT);                 //充电模式 LED长亮 
+              Ctrl(PM_CTRL, CHG_ACT);                 //charge mode, LED steady on 
             }
             if(PopMenu1_Value[TIM_Base]>PopMenu1_Limit2[TIM_Base])
               PopMenu1_Value[TIM_Base]--;
@@ -272,34 +272,34 @@ u16 Touch_Motion(void)
             KeyCode = 0xFFFF;
           }     
         }
-                                                         //子窗口左滑 
+                                                         //sub-window slide left 
         else if ((PopType & (LIST_POP|DAILOG_POP|FILE_POP))
                  &&(Last_y < 23*16)&&(Last_y > 16*16))
           KeyCode = K_LEFT;
-        Last_y = *TPy;                        //左右滑动时忽略上下抖动       
+        Last_y = *TPy;                        //ignore vertical jitter while sliding left or right       
       }
       
       
-      if(KeyCode != 0){                       //有滑动时，x，y轴坐标更新
+      if(KeyCode != 0){                       //on a slide, update the x and y axis coordinates
         if((PopType & (LIST_POP|DAILOG_POP|FILE_POP))
            &&((index ==CH1_Posi)||(index ==CH2_Posi)||(index ==CH3_Posi)
               ||(index ==TRI_Ch1)||(index ==CUR_T1-1)||(index ==CUR_T2-1)
               ||(index ==CUR_V1-1)||(index ==CUR_V2-1)||(index ==WIN_Posi-1)));   
-                                              //移动位置时，不抬手则连续移动
+                                              //when moving the position, keep moving continuously while the finger stays down
         else Last_x = *TPx;
         Last_y = *TPy;
         Motion = 1;
         Click_Flag = 0;
       }else{             
-        if( Motion ==0 )Click_Flag = 1;       //无滑动时，单击使能标志 
+        if( Motion ==0 )Click_Flag = 1;       //click enable flag when there is no slide 
       } 
     }  
-    //+++++++++++++++++++++++++++++手指抬起（单击）+++++++++++++++++++++++++++//
+    //+++++++++++++++++++++++++++++finger up (click)+++++++++++++++++++++++++++//
     else  {               
       if((Last_TPs != 1 && Click_Flag == 1)&&(*TGk!=0x01) ){
        
         if((Key_x > 6*16)&&(Key_x < 16*16)&&(Key_y <  8*16))
-          KeyCode = K_ACT;                    //提高“M”键优先级
+          KeyCode = K_ACT;                    //raise the priority of the "M" key
            
         if((Key_x > 7*16)&&(Key_x < 15*16)){
           if     (Key_y > 31*16) KeyCode = K_OK;
@@ -318,39 +318,39 @@ u16 Touch_Motion(void)
       Drag_Cnt = 1; 
     } 
   }
-//===============================有新手势动作===============================//  
+//===============================New gesture===============================//  
   if((Last_TGn != *TGn))   
   {
-    if(*TGk==TG_HOLD){                        //长按
+    if(*TGk==TG_HOLD){                        //long press
       if((Key_x > 7*16)&&(Key_x < 15*16)){
         if     (Key_y > 31*16) ;
         else if(Key_y > 23*16) ; 
         else if(Key_y <  8*16) ;
         else if(Key_y < 16*16) ;
-        else KeyCode = HOLD_K;                //手势类别为长按 
+        else KeyCode = HOLD_K;                //gesture type is long press 
       } 
       else if((Key_y < 23*16)&&(Key_y > 16*16)){
         if(Key_x > 14*16) ;
         else if(Key_x <  7*16) ;
-        else KeyCode = HOLD_K;                //手势类别为长按  
+        else KeyCode = HOLD_K;                //gesture type is long press  
       }
-      else KeyCode = HOLD_K;                  //手势类别为长按 
+      else KeyCode = HOLD_K;                  //gesture type is long press 
     }
     
-    else if(*TGk==TG_DOUBLE) {                //双击
+    else if(*TGk==TG_DOUBLE) {                //double click
       if((Key_x > 7*16)&&(Key_x < 15*16)){
         if     (Key_y > 31*16) ;
         else if(Key_y > 23*16) ; 
         else if(Key_y <  8*16) ;
         else if(Key_y < 16*16) ;
-        else KeyCode = DOUBLE_K;              //手势类别为双击  
+        else KeyCode = DOUBLE_K;              //gesture type is double click  
       } 
       else if((Key_y < 23*16)&&(Key_y > 16*16)){
         if(Key_x > 14*16) ;
         else if(Key_x <  7*16) ;
-        else KeyCode = DOUBLE_K;              //手势类别为双击  
+        else KeyCode = DOUBLE_K;              //gesture type is double click  
       }
-      else KeyCode = DOUBLE_K;                //手势类别为双击 
+      else KeyCode = DOUBLE_K;                //gesture type is double click 
     }
   }
   
@@ -418,9 +418,9 @@ u16 CTP_Upgrade(void)
   
   I2C_Read(TP_ID, 0x75, &Val, 1);
   I2C_Read(TP_ID, 0x73, &Val1, 1);
-  /*判断升级固件版本号，升级固件版本号小于当前号则不更新*/
+  /*check the upgrade firmware version; if it is lower than the current one, do not update*/
   if(Val > FW_DATA[0]) return CTP_FALSE; 
-  /*如果升级固件版本号等于当前号，则进一步判断寄存器版本号*/ 
+  /*if the upgrade firmware version equals the current one, check the register version next*/ 
   else if((Val == FW_DATA[0]) && (Val1 >= FW_DATA[1])) return CTP_FALSE;   
 
   SetColor(BLK, WHT);
@@ -473,7 +473,7 @@ u16 CTP_Upgrade(void)
     }
   }
   
-  //==========================使用非固化触摸升级程序============================
+  //==========================Use the non-solidified touch upgrade program============================
 
   /*************  prepare to download config file  ***************/
   Config_Size = (((s32)FW_DATA[Fw_Size + 3+1])<<8)|((s32)FW_DATA[Fw_Size+4+1]);

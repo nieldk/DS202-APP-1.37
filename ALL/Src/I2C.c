@@ -218,7 +218,7 @@ void SPI_Config(void)
   
   
   GPIO_InitTypeDef    GPIO_InitStructure;
-  //DFU3.50之前版本重新定义OUT_BZ引脚属性 GPIO_PuPd_DOWN
+  //Before DFU 3.50, redefine the OUT_BZ pin attribute GPIO_PuPd_DOWN
   if((memcmp((u8*)__Info(DFU),"V3.51",5))<0){
     GPIO_InitStructure.GPIO_Pin   = GPIO_Pin_9; //OUT_BZ
     GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
@@ -231,7 +231,7 @@ void SPI_Config(void)
   
 }
 /*******************************************************************************
- DevCtrl:  硬件设备控制
+ DevCtrl:  hardware device control
 *******************************************************************************/
 void Ctrl(u8 Item, u32 Val)
 {
@@ -275,7 +275,7 @@ void TPIRQ_Config(void)
   EXTI_ClearITPendingBit(EXTI_Line8);
 }  
 /*******************************************************************************
- Info :  硬件设备信息
+ Info :  hardware device information
 *******************************************************************************/
 u32 Info(u8 Item) 
 { u8 Buf[6];

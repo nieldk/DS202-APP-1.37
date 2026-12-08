@@ -20,7 +20,7 @@ Project Name: DS202 V1.0
 #include "Lcd.h"
 
 #define Page_Address    0x08007800   
-#define Kpg_Address     0x08007800  /*保存校准后的Kpg[]零点偏移和增益系数 */
+#define Kpg_Address     0x08007800  /*save the zero offset and gain factors of Kpg[] after calibration */
 
 u8   Cal_Flag   = 1;
 u8   Rest_Flag  = 0;
@@ -65,7 +65,7 @@ u32* FilePtr;
 extern u8 DiskBuf[4096];
 
 /*******************************************************************************
-Color_Num: 求出当前颜色的对应调色板编号
+Color_Num: get the palette number of the current color
 *******************************************************************************/
 u8 Color_Num(u16 Color)
 {
@@ -87,7 +87,7 @@ u8 Color_Num(u16 Color)
   else                                return 15;
 }
 /*******************************************************************************
- 打开指定扩展名的文件            输入：文件扩展名             返回值：0x00=成功
+ open a file with the given extension            Input: file extension             Return: 0x00=success
 *******************************************************************************/
 void Make_Filename(s16 FileNo,unsigned char* FileName)
 {
@@ -103,7 +103,7 @@ void Make_Filename(s16 FileNo,unsigned char* FileName)
 }
 
 /*******************************************************************************
-Save_Dat: 保存当前屏幕显示图像原始数据    输入：文件编号     返回值：0x00=成功
+Save_Dat: save the raw data of the current screen image    Input: file number     Return: 0x00=success
 *******************************************************************************/
 u8 Save_Dat(s16 FileNo)
 {
@@ -130,13 +130,13 @@ u8 Save_Dat(s16 FileNo)
   for(i=0; i<3; i++){
     memcpy(DiskBuf+DAT_Var+300*i, V_Buf+TR1_pBUF+300*i, 300);
   } 
-  if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // 写入数据
+  if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // write data
   if(CloseFile(DiskBuf, 512*2, pCluster, pDirAddr)!= OK) return FILE_RW_ERR;
   if(PopMenu3_Value[SAVE_Dat]<99)PopMenu3_Value[SAVE_Dat]++;
   return OK;
 }
 /*******************************************************************************
-Load_Dat: 加载保存过的屏幕图像原始数据    输入：文件编号     返回值：0x00=成功
+Load_Dat: load saved raw screen image data    Input: file number     Return: 0x00=success
 *******************************************************************************/
 u8 Load_Dat(s16 FileNo)
 {
@@ -170,7 +170,7 @@ u8 Load_Dat(s16 FileNo)
 }
 
 /*******************************************************************************
-Save_Bmp: 保存当前屏幕显示图像为BMP格式    输入：文件编号     返回值：0x00=成功
+Save_Bmp: save the current screen image in BMP format    Input: file number     Return: 0x00=success
 *******************************************************************************/
 u8 Save_Bmp(s16 FileNo)
 {
@@ -186,14 +186,14 @@ u8 Save_Bmp(s16 FileNo)
   Make_Filename(FileNo, pFileName);
   if(OpenFileWr(DiskBuf, pFileName, pCluster, pDirAddr)!=OK) return Rvalue;
   memcpy(DiskBuf, BmpHead, 54);
-  i = 0x0036;                                     // 调色板存放开始地址
+  i = 0x0036;                                     // palette start address
   for(j=0; j<16; ++j){
     DiskBuf[j*4 +i+0]=(BMP_Color[j] & 0xF800)>>8;  // Bule
     DiskBuf[j*4 +i+1]=(BMP_Color[j] & 0x07E0)>>3;  // Green&
     DiskBuf[j*4 +i+2]=(BMP_Color[j] & 0x001F)<<3;  // Red
     DiskBuf[j*4 +i+3]= 0;                          // Alpha
   }
-  i = 0x0076;                                     // 图像数据开始存放地址
+  i = 0x0076;                                     // image data start address
   for(y=0; y<240; y++){
     for(x=0; x<320 ; x+=2){
       __SetPosi(x, y); 
@@ -204,8 +204,8 @@ u8 Save_Bmp(s16 FileNo)
       i++;
       if(i>=length){
         i=0;
-        if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // 写入数据
-        if(l==0)PrintClk(168,2,(k++ >>1)& 3);         // 进度指示
+        if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // write data
+        if(l==0)PrintClk(168,2,(k++ >>1)& 3);         // progress indicator
         l++;
         if(l>=2)l=0;
       }
@@ -221,7 +221,7 @@ u8 Save_Bmp(s16 FileNo)
 }
 
 /*******************************************************************************
-Open_Bmp: 在屏幕显示图像为BMP格式    输入：文件编号     返回值：0x00=成功
+Open_Bmp: show an image on the screen in BMP format    Input: file number     Return: 0x00=success
 *******************************************************************************/
 u8 Open_Bmp(u8 FileNum)
 {
@@ -237,7 +237,7 @@ u8 Open_Bmp(u8 FileNum)
       return FILE_RW_ERR;
     }
      if(ReadFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR;
-     i = 0x0036;                              //调色板存放开始地址
+     i = 0x0036;                              //palette start address
      for(j=0; j<16; j++){
        BMP_Ag_Color[j]=((DiskBuf[j*4 +i+0]<<8)&0xF800)
                       |((DiskBuf[j*4 +i+1]<<3)&0x07E0)
@@ -246,9 +246,9 @@ u8 Open_Bmp(u8 FileNum)
      width = DiskBuf[0x12];
      high =  DiskBuf[0x16];
      if((width == 250) &&(high == 200) ){
-       Clear_Label_L(DAR);                   //清楚左栏通道小图标
-       Draw_RECT(CYN, 7, 20, 203, 254, 2 );  //画空矩形
-       i = 0x0076;                           //图像数据开始存放地址
+       Clear_Label_L(DAR);                   //clear the small channel icons in the left column
+       Draw_RECT(CYN, 7, 20, 203, 254, 2 );  //draw an empty rectangle
+       i = 0x0076;                           //image data start address
        for(y=22; y<199+22; y++){
          for(x=9; x<256+9 ; x+=2){
            if(x>249+9);
@@ -274,7 +274,7 @@ u8 Open_Bmp(u8 FileNum)
 }
 
 /*******************************************************************************
-Save_Buf: 保存采集数据缓存区为BUF格式    输入：文件编号     返回值：0x00=成功
+Save_Buf: save the sample data buffer in BUF format    Input: file number     Return: 0x00=success
 *******************************************************************************/
 u8 Save_Buf(s16 FileNo)
 {
@@ -300,8 +300,8 @@ u8 Save_Buf(s16 FileNo)
       if(i<2)memcpy(DiskBuf,&(Smpl[i*k/2]),k);
       else   memcpy(DiskBuf,&(Smpl[i*k/2+4096]),k);
     }
-    if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // 写入数据
-    PrintClk(264,2,(l++ >>1) & 3);                              // 进度指示
+    if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // write data
+    PrintClk(264,2,(l++ >>1) & 3);                              // progress indicator
   }
   memset(DiskBuf,0,k);
    p   = (u16*)&DiskBuf;
@@ -320,14 +320,14 @@ u8 Save_Buf(s16 FileNo)
   *p++ = PopMenu1_Value[TRI_Ch];
   *p++ = PopMenu1_Value[WIN_Depth];
   
-  if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // 写入数据
+  if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // write data
   if(CloseFile(DiskBuf, 34*512, pCluster, pDirAddr)!= OK) return FILE_RW_ERR;
   if(PopMenu3_Value[SAVE_Buf]<99)PopMenu3_Value[SAVE_Buf]++;
   return OK;
 }
 
 /*******************************************************************************
-Load_Buf: 加载保存过的采集数据缓冲区    输入：文件编号     返回值：0x00=成功
+Load_Buf: load a saved sample data buffer    Input: file number     Return: 0x00=success
 *******************************************************************************/
 u8 Load_Buf(s16 FileNo)
 {
@@ -355,7 +355,7 @@ u8 Load_Buf(s16 FileNo)
   }
   
   if(ReadFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR;
-  ptr=(u16*)F_Sector;                               //保存现场
+  ptr=(u16*)F_Sector;                               //save context
   *ptr++=0xaa55;
   *ptr++=Smpl[0];
   *ptr++=Smpl[1];
@@ -363,7 +363,7 @@ u8 Load_Buf(s16 FileNo)
   *ptr++=PopMenu1_Value[CH2_Vol];
   *ptr++=PopMenu1_Value[WIN_Depth];
   *ptr++=PopMenu1_Value[TIM_Base];  			
-  ptr =(u16*)DiskBuf;                              //读原来的参数
+  ptr =(u16*)DiskBuf;                              //read the original parameters
   PopMenu1_Value[CH1_Posi]  = *ptr++;
   PopMenu1_Value[CH2_Posi]  = *ptr++;
   PopMenu1_Value[CH3_Posi]  = *ptr++;
@@ -382,7 +382,7 @@ u8 Load_Buf(s16 FileNo)
   Status |=  STOP;
   Update_Status();
   Update_Proc_All();
-  Show_Title();                                 //显示
+  Show_Title();                                 //display
   if(Menu_Temp[0] == Oscillo){
     Show_Item_One(CH1);
     Show_Item_One(CH2);
@@ -421,7 +421,7 @@ void make_Vertical(u8 CHn, u8 TRACK, u8* buf, u8* len)
   *len = i+1;
 }
 /*******************************************************************************
-Save_Csv: 保存采集数据缓存区为CSV格式    输入：文件编号     返回值：0x00=成功
+Save_Csv: save the sample data buffer in CSV format    Input: file number     Return: 0x00=success
 *******************************************************************************/
 u8 Save_Csv(s16 FileNo)
 {
@@ -470,12 +470,12 @@ u8 Save_Csv(s16 FileNo)
   
 
   for(i=0; i<DEPTH[PopMenu1_Value[WIN_Depth]]; i++){
-    temp = ((((Smpl[i])-2048)*Ak)>>12)+100;          // 计算当前波形点的基值
+    temp = ((((Smpl[i])-2048)*Ak)>>12)+100;          // compute the base value of the current waveform point
     if(temp > 0){
       if(temp > 200)  track[0] = 199;
       else            track[0] = temp;
     } else            track[0] = 0;
-    temp = ((((Smpl[i+8192])-2048)*Bk)>>12)+100;     // 计算当前波形点的基值
+    temp = ((((Smpl[i+8192])-2048)*Bk)>>12)+100;     // compute the base value of the current waveform point
     if(temp > 0){
       if(temp > 200)  track[1] = 199;
       else            track[1] = temp;
@@ -487,28 +487,28 @@ u8 Save_Csv(s16 FileNo)
       if(Num[count] == 0) break;
       DiskBuf[k++] = Num[count];
       if(k >= length){
-        if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // 写入数据
-        PrintClk(264,2,(l++ >>1) & 3);                              // 进度指示
+        if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // write data
+        PrintClk(264,2,(l++ >>1) & 3);                              // progress indicator
         k = 0;
       }
     }
     DiskBuf[k++] = 0x2c;
     if(k >= length){
-      if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // 写入数据
-      PrintClk(264,2,(l++ >>1)& 3);                               // 进度指示
+      if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // write data
+      PrintClk(264,2,(l++ >>1)& 3);                               // progress indicator
       k = 0;
     }
    }
     DiskBuf[k++] = 0x0d;
     if(k >= length){
-      if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // 写入数据
-      PrintClk(264,2,(l++ >>1)& 3);                               // 进度指示
+      if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // write data
+      PrintClk(264,2,(l++ >>1)& 3);                               // progress indicator
       k = 0;
     }
     DiskBuf[k++] = 0x0a;
     if(k >= length){
-      if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // 写入数据
-      PrintClk(264,2,(l++ >>1)& 3);                               // 进度指示
+      if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // write data
+      PrintClk(264,2,(l++ >>1)& 3);                               // progress indicator
       k = 0;
     }
   }
@@ -517,8 +517,8 @@ u8 Save_Csv(s16 FileNo)
     DiskBuf[k++]=0x0a;
     memset(&DiskBuf[k],0x20,(length-k));
     k=0;
-    if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // 写入数据
-    PrintClk(264,2,(l++ >>1)& 3);                               // 进度指示
+    if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // write data
+    PrintClk(264,2,(l++ >>1)& 3);                               // progress indicator
   }
   if(CloseFile(DiskBuf, l*length, pCluster, pDirAddr)!= OK) 
     return DISK_RW_ERR;
@@ -527,7 +527,7 @@ u8 Save_Csv(s16 FileNo)
 }
 
 /*******************************************************************************
-Save_Svg: 保存采集数据缓存区为BUF格式    输入：文件编号     返回值：0x00=成功
+Save_Svg: save the sample data buffer in BUF format    Input: file number     Return: 0x00=success
 *******************************************************************************/
 u8 Save_Svg(s16 FileNo)
 {
@@ -552,7 +552,7 @@ u8 Save_Svg(s16 FileNo)
   memset(DiskBuf,0,Buf_len);
   Make_Filename(FileNo, pFileName);
   if(OpenFileWr(DiskBuf, pFileName, pCluster, pDirAddr)!=OK) return Rvalue;
-  //SVG 文档有某些基本属性SVG ,指定外部的DTD
+  //An SVG document has some basic attributes, SVG, specify the external DTD
   str = "<?xml version=\"1.0\" encoding=\"iso-8859-1\"?>\n";
   WriteStr(str, pCluster);
   str = "<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.0//EN\" \"http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd\">\n";
@@ -562,14 +562,14 @@ u8 Save_Svg(s16 FileNo)
   WriteVar(DEPTH[PopMenu1_Value[WIN_Depth]], pCluster);
   str = "\" height=\"200\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" onload=\"init(evt)\" onmousemove=\"msMove(evt)\">\n";
   WriteStr(str, pCluster);
-  //背景框大小颜色
+  //background frame size and color
   str = "<path stroke=\"none\" fill=\"black\" d=\"M0,0 H";
   WriteStr(str, pCluster);  
   WriteVar(DEPTH[PopMenu1_Value[WIN_Depth]], pCluster);
   str = " V200 H0 V0\"/>\n";
   WriteStr(str, pCluster);
-  //当前窗口背景
-  str = "<path stroke=\"none\" fill=\"#400040\" d=\"M";  //紫色
+  //current window background
+  str = "<path stroke=\"none\" fill=\"#400040\" d=\"M";  //purple
   WriteStr(str, pCluster);
   WriteVar(PopMenu1_Value[WIN_Posi], pCluster);
   str = ",0 H";
@@ -580,7 +580,7 @@ u8 Save_Svg(s16 FileNo)
   WriteVar(PopMenu1_Value[WIN_Posi]+300, pCluster);
   str = "  V0\"/>\n";
   WriteStr(str, pCluster);
-  //背景网格
+  //background grid
   for (y=0; y<=200; y+=25){
     //<path stroke="#404040" d="M0,0 H4096"/>
     str = "<path stroke=\"#404040\" d=\"M0,";
@@ -600,7 +600,7 @@ u8 Save_Svg(s16 FileNo)
     str = ",0 V200\"/>\n";
     WriteStr(str, pCluster);
   }
-  //通道A数据
+  //channel A data
   str = "<path stroke=\"cyan\" fill=\"none\" stroke-width=\"1\" d=\"";
   WriteStr(str, pCluster);
   for (i=0; i<=DEPTH[PopMenu1_Value[WIN_Depth]]; i++){
@@ -620,7 +620,7 @@ u8 Save_Svg(s16 FileNo)
   }
   str = "\"/>\n";
   WriteStr(str, pCluster);
-  //通道B数据
+  //channel B data
   str = "<path stroke=\"yellow\" fill=\"none\" stroke-width=\"1\" d=\"";
   WriteStr(str, pCluster);
   for (i=0; i<=DEPTH[PopMenu1_Value[WIN_Depth]]; i++){
@@ -640,7 +640,7 @@ u8 Save_Svg(s16 FileNo)
   }
   str = "\"/>\n";
   WriteStr(str, pCluster);
-  //右端档位，时基数据
+  //right end range step, time base data
   str = "<text font-family=\"Arial\" x=\"638\" y=\"170\" fill=\"cyan\" font-size=\"18\" text-anchor=\"end\" id=\"CH1s\">CH1: ";
   WriteStr(str, pCluster);
   if(PopMenu1_Value[CH1_Probe])str = (u8*)Vol_10X[PopMenu1_Value[CH1_Vol]];
@@ -683,7 +683,7 @@ u8 Save_Svg(s16 FileNo)
   str = "<text font-family=\"Arial\" x=\"2\" y=\"195\" fill=\"yellow\" font-size=\"18\" text-anchor=\"start\" id=\"CH2\"> </text>\n";
   WriteStr(str, pCluster);
   //===============================
-  //变量
+  //variable
   s16 Posi1 = 199-PopMenu1_Value[CH1_Posi];
   s16 Posi2 = 199-PopMenu1_Value[CH2_Posi];
   //===============================
@@ -778,8 +778,8 @@ u8 Save_Svg(s16 FileNo)
   str = "</svg>\n";
   WriteStr(str, pCluster);
  
-  if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // 写入数据
-  PrintClk(264,2,(l++ >>1)& 3);                               // 进度指示
+  if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // write data
+  PrintClk(264,2,(l++ >>1)& 3);                               // progress indicator
  
   if(CloseFile(DiskBuf, Svg_Cnt, pCluster, pDirAddr)!= OK) 
     return DISK_RW_ERR;
@@ -801,8 +801,8 @@ void WriteStr(u8* Str, u16* pClu)
     Addr = Addr + Length;
     Svg_Cnt = Svg_Cnt+ Length;
     if(Addr >=Buf_len){
-      if(ProgFileSec(DiskBuf, pClu)!= OK) {}; // 写入数据
-      PrintClk(264,2,(Clk_Cnt++ >>1)& 3);     // 进度指示
+      if(ProgFileSec(DiskBuf, pClu)!= OK) {}; // write data
+      PrintClk(264,2,(Clk_Cnt++ >>1)& 3);     // progress indicator
       temp_len = Addr -Buf_len;
       temp_addr = Length - temp_len;
       Addr = 0;
@@ -828,8 +828,8 @@ void WriteVar(u16 Var, u16* pClu)
     Addr = Addr + Length;
     Svg_Cnt = Svg_Cnt+ Length;
     if(Addr >=Buf_len){
-      if(ProgFileSec(DiskBuf, pClu)!= OK) {}; // 写入数据
-      //PrintClk(264,2,(Clk_Cnt++ >>1)& 3);     // 进度指示
+      if(ProgFileSec(DiskBuf, pClu)!= OK) {}; // write data
+      //PrintClk(264,2,(Clk_Cnt++ >>1)& 3);     // progress indicator
       temp_len = Addr -Buf_len;
       temp_addr = Length - temp_len;
       Addr = 0;
@@ -855,7 +855,7 @@ void WriteVar_u64(u64 Var, u16* pClu)
     Addr = Addr + Length;
     Svg_Cnt = Svg_Cnt+ Length;
     if(Addr >=Buf_len){
-      if(ProgFileSec(DiskBuf, pClu)!= OK) {}; // 写入数据
+      if(ProgFileSec(DiskBuf, pClu)!= OK) {}; // write data
       temp_len = Addr -Buf_len;
       temp_addr = Length - temp_len;
       Addr = 0;
@@ -867,7 +867,7 @@ void WriteVar_u64(u64 Var, u16* pClu)
     }
   }
 /*******************************************************************************
- Save_Parameter: 保存当前的工作参数 到内部Flash               Return: 0= Success
+ Save_Parameter: save the current working parameters to internal Flash               Return: 0= Success
 ******************************************************************************
 u8 Save_Parameter(void)           
 {
@@ -898,7 +898,7 @@ u8 Save_Parameter(void)
 }
 */
 /*******************************************************************************
-Read_Parameter: 从内部FLASH读出参数域
+Read_Parameter: read the parameter area from internal FLASH
 ******************************************************************************
 void Read_Parameter(void)  
 {
@@ -918,7 +918,7 @@ void Read_Parameter(void)
   return ;
 }*/
 /*******************************************************************************
- Save_Kpg: 保存校准参数                          Return: 0= Success
+ Save_Kpg: save the calibration parameters                          Return: 0= Success
 *******************************************************************************/
 u8 Save_Kpg(void)
 {
@@ -944,7 +944,7 @@ u8 Save_Kpg(void)
   return j;
 }
 /*******************************************************************************
-Read_Kpg: 从FLASH读出校准参数
+Read_Kpg: read the calibration parameters from FLASH
 *******************************************************************************/
 void Read_Kpg(void)
 {
@@ -955,11 +955,11 @@ void Read_Kpg(void)
   ptr=(u16*)Kpg_Address;
   if(*ptr++!=0x0300) return ;
   Cal_Flag = *ptr++;
-  for(i=0;i< 4;i++) Kpg[i] = *ptr++;  //CH_A,CH_B 零点偏移
+  for(i=0;i< 4;i++) Kpg[i] = *ptr++;  //CH_A, CH_B zero offset
   return ;
 }
 /*******************************************************************************
-Read_Kpg: 从FLASH读出校准参数
+Read_Kpg: read the calibration parameters from FLASH
 *******************************************************************************/
 void Read_CalFlag(void)
 {
@@ -973,7 +973,7 @@ void Read_CalFlag(void)
 }
 
 /*******************************************************************************
- Print_Clk: 进度指示
+ Print_Clk: progress indicator
 *******************************************************************************/
 void PrintClk(u16 x0, u16 y0, u8 Phase)
 {
@@ -993,7 +993,7 @@ void PrintClk(u16 x0, u16 y0, u8 Phase)
   }
 }
 /*******************************************************************************
- Save_Parameter: 保存当前的工作参数   到U盘                   Return: 0= Success
+ Save_Parameter: save the current working parameters   to the USB disk                   Return: 0= Success
 *******************************************************************************/
 u8 Save_Param(void)            
 {
@@ -1013,51 +1013,51 @@ u8 Save_Param(void)
 #endif 
   
   switch (OpenFileRd(DiskBuf, Filename, pCluster, pDirAddr)){
-  case OK:                                                     //原WPT文件存在
+  case OK:                                                     //the original WPT file exists
     Tmp[0] = *pCluster;
-    //Filename[8] = 'B'; Filename[9] = 'A'; Filename[10] = 'K';  //转成BAK文件
+    //Filename[8] = 'B'; Filename[9] = 'A'; Filename[10] = 'K';  //convert to a BAK file
 #if   defined (APP1)
-  Filename[8] = 'B'; Filename[9] = 'A'; Filename[10] = 'K';  //转成BAK文件
+  Filename[8] = 'B'; Filename[9] = 'A'; Filename[10] = 'K';  //convert to a BAK file
 #elif defined (APP2) 
-  Filename[8] = 'B'; Filename[9] = 'A'; Filename[10] = '2';  //转成BAK文件
+  Filename[8] = 'B'; Filename[9] = 'A'; Filename[10] = '2';  //convert to a BAK file
 #endif 
     if(OpenFileWr(DiskBuf, Filename, pCluster, pDirAddr)!= OK)
       return DISK_RW_ERR;
     if(ReadFileSec(DiskBuf, Tmp     )!= OK) return FILE_RW_ERR;
-    if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR;//保存BAK文件
+    if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR;//save the BAK file
     if(CloseFile(DiskBuf, 512, pCluster, pDirAddr)!= OK) 
       return FILE_RW_ERR;
-  case NEW:                                                    //原WPT文件不存在
-    //Filename[8] = 'P'; Filename[9] = 'A'; Filename[10] = 'R';  //创建WPT文件
+  case NEW:                                                    //the original WPT file does not exist
+    //Filename[8] = 'P'; Filename[9] = 'A'; Filename[10] = 'R';  //create the WPT file
 #if   defined (APP1)
-  Filename[8] = 'P'; Filename[9] = 'A'; Filename[10] = 'R';  //创建WPT文件
+  Filename[8] = 'P'; Filename[9] = 'A'; Filename[10] = 'R';  //create the WPT file
 #elif defined (APP2) 
-  Filename[8] = 'P'; Filename[9] = 'A'; Filename[10] = '2';  //创建WPT文件
+  Filename[8] = 'P'; Filename[9] = 'A'; Filename[10] = '2';  //create the WPT file
 #endif 
     if(OpenFileWr(DiskBuf, Filename, pCluster, pDirAddr)!= OK) 
       return DISK_RW_ERR;
     memset(DiskBuf, 0, 512);
-    *ptr++ =(menu.current <<8)+ Versions;           //保存参数表版本号及当前页
+    *ptr++ =(menu.current <<8)+ Versions;           //save the parameter table version and the current page
     *ptr++=Status;
     for(i=0;i<10;i++) *ptr++=menu.menu_index[i];
     for(i=0;i<PopMenu1_Len;i++) *ptr++=PopMenu1_Value[i];
     for(i=0;i<PopMenu2_Len;i++) *ptr++=PopMenu2_Value[i];
     for(i=0;i<PopMenu3_Len;i++) *ptr++=PopMenu3_Value[i];
 
-    for(i=0; i<511; i++)  Sum += DiskBuf[i];  // 计算参数表校验和
+    for(i=0; i<511; i++)  Sum += DiskBuf[i];  // compute the parameter table checksum
     DiskBuf[511] = (~Sum)+ 1;
-    if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // 写入数据
+    if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR; // write data
     if(CloseFile(DiskBuf, 512, pCluster, pDirAddr)!= OK) 
       return FILE_RW_ERR;
     
-    Save_Flag = 1; //保存参数标志位
+    Save_Flag = 1; //saved parameter flag bits
     
     return OK;
     default:  return FILE_RW_ERR;
   }
 }
 /*******************************************************************************
- Save_One_Param: 保存当前的工作参数       到U盘               Return: 0= Success
+ Save_One_Param: save the current working parameters       to the USB disk               Return: 0= Success
 *******************************************************************************/
 u8 Save_One_Param(u8 Page, u8 Num)             
 {
@@ -1070,11 +1070,11 @@ u8 Save_One_Param(u8 Page, u8 Num)
   u32 pDirAddr[1]; 
   
   
-  switch(Page){                           //读取之前保存的参数
+  switch(Page){                           //read the previously saved parameters
     case Oscillo:
       Temp[0] = PopMenu1_Value[Num]; 
-      if(Load_Param())Restore_OrigVal();  //如果保存参数则读取，没有恢复出厂参数
-      else PopMenu1_Value[Num] = Temp[0]; //保存要单独保存的参数
+      if(Load_Param())Restore_OrigVal();  //read the saved parameters if present, otherwise restore the factory parameters
+      else PopMenu1_Value[Num] = Temp[0]; //save the parameters that are saved separately
       break;
     case Measure:
       Temp[0] = PopMenu2_Value[Num];
@@ -1082,8 +1082,8 @@ u8 Save_One_Param(u8 Page, u8 Num)
       else PopMenu2_Value[Num] = Temp[0];
       break;
     case Option:
-      for(j=0;j<7;j++){                   //保存7个参数
-        //Temp[0] = PopMenu3_Value[Num];  //保存一个参数
+      for(j=0;j<7;j++){                   //save 7 parameters
+        //Temp[0] = PopMenu3_Value[Num];  //save one parameter
         Temp[j] = PopMenu3_Value[Num+j];
       }
       if(Load_Param())Restore_OrigVal();
@@ -1092,9 +1092,9 @@ u8 Save_One_Param(u8 Page, u8 Num)
          //PopMenu3_Value[Num] = Temp[0];
           PopMenu3_Value[Num+j] = Temp[j];
         }
-         //恢复出厂没保存时，Bmp序号为未恢复前序号；
+         //when restoring factory settings without saving, the Bmp number is the one before the restore;
         if((Rest_Flag==1) && (Save_Flag==0))
-          for(j=0;j<7;j++){//保存7个参数
+          for(j=0;j<7;j++){//save 7 parameters
             PopMenu3_Value[SAVE_Bmp+j] = BmpNum[j];
           }
       }
@@ -1109,22 +1109,22 @@ u8 Save_One_Param(u8 Page, u8 Num)
   Filename[8] = 'P'; Filename[9] = 'A'; Filename[10] = '2';
 #endif 
   switch (OpenFileRd(DiskBuf, Filename, pCluster, pDirAddr)){
-  case OK:                                                     // 原WPT文件存在
+  case OK:                                                     // the original WPT file exists
     Tmp[0] = *pCluster;
-    //Filename[8] = 'B'; Filename[9] = 'A'; Filename[10] = 'K';  // 转成BAK文件
+    //Filename[8] = 'B'; Filename[9] = 'A'; Filename[10] = 'K';  // convert to a BAK file
 #if   defined (APP1)
-    Filename[8] = 'B'; Filename[9] = 'A'; Filename[10] = 'K';  // 转成BAK文件
+    Filename[8] = 'B'; Filename[9] = 'A'; Filename[10] = 'K';  // convert to a BAK file
 #elif defined (APP2) 
-    Filename[8] = 'B'; Filename[9] = 'A'; Filename[10] = '2';  // 转成BAK文件
+    Filename[8] = 'B'; Filename[9] = 'A'; Filename[10] = '2';  // convert to a BAK file
 #endif
     if(OpenFileWr(DiskBuf, Filename, pCluster, pDirAddr)!= OK)
       return DISK_RW_ERR;
     if(ReadFileSec(DiskBuf, Tmp     )!= OK) return FILE_RW_ERR;
-    if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR;  // 保存BAK文件
+    if(ProgFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR;  // save the BAK file
     if(CloseFile(DiskBuf, 512, pCluster, pDirAddr)!= OK) 
       return FILE_RW_ERR;/**/
-  case NEW:                                                   // 原WPT文件不存在
-    //Filename[8] = 'P'; Filename[9] = 'A'; Filename[10] = 'R'; // 创建WPT文件
+  case NEW:                                                   // the original WPT file does not exist
+    //Filename[8] = 'P'; Filename[9] = 'A'; Filename[10] = 'R'; // create the WPT file
 #if   defined (APP1)
     Filename[8] = 'P'; Filename[9] = 'A'; Filename[10] = 'R';
 #elif defined (APP2) 
@@ -1134,17 +1134,17 @@ u8 Save_One_Param(u8 Page, u8 Num)
       return DISK_RW_ERR;
     memset(DiskBuf, 0, 512);
     
-    *ptr++ =(menu.current <<8)+ Versions;           // 保存参数表版本号及当前页
+    *ptr++ =(menu.current <<8)+ Versions;           // save the parameter table version and the current page
     *ptr++=Status;
     for(i=0;i<10;i++) *ptr++=menu.menu_index[i];
     for(i=0;i<PopMenu1_Len;i++) *ptr++=PopMenu1_Value[i];
     for(i=0;i<PopMenu2_Len;i++) *ptr++=PopMenu2_Value[i];
     for(i=0;i<PopMenu3_Len;i++) *ptr++=PopMenu3_Value[i];
     
-    for(i=0; i<511; i++)  Sum += DiskBuf[i];  // 计算参数表校验和
+    for(i=0; i<511; i++)  Sum += DiskBuf[i];  // compute the parameter table checksum
     DiskBuf[511] = (~Sum)+ 1;
     if(ProgFileSec(DiskBuf, pCluster)!= OK) 
-      return FILE_RW_ERR; // 写入数据
+      return FILE_RW_ERR; // write data
     if(CloseFile(DiskBuf, 512, pCluster, pDirAddr)!= OK) 
       return FILE_RW_ERR;
     return OK;
@@ -1152,7 +1152,7 @@ u8 Save_One_Param(u8 Page, u8 Num)
   }
 }
 /*******************************************************************************
-Load_Parameter: 加载之前的工作参数     从U盘                  Return: 0= Success
+Load_Parameter: load the previous working parameters     from the USB disk                  Return: 0= Success
 *******************************************************************************/
 u8 Load_Param(void) 
 { 
@@ -1176,11 +1176,11 @@ u8 Load_Param(void)
   else
   {
     if(ReadFileSec(DiskBuf, pCluster)!= OK) return FILE_RW_ERR;
-    if(Versions !=(*ptr & 0xFF)) return VER_ERR;  // 版本出错返回
+    if(Versions !=(*ptr & 0xFF)) return VER_ERR;  // return on version error
     for(i=0; i<512; ++i) Sum += DiskBuf[i];
-    if(Sum != 0) return SUM_ERR;                  // 校验和出错返回
+    if(Sum != 0) return SUM_ERR;                  // return on checksum error
     
-    menu.current =(*ptr++ >>8);                   // 加载之前的 Current Title
+    menu.current =(*ptr++ >>8);                   // load the previous Current Title
     ptr++;
     for(i=0;i<10;i++) menu.menu_index[i]=*ptr++;
     for(i=0;i<PopMenu1_Len;i++) PopMenu1_Value[i] =*ptr++;
@@ -1192,7 +1192,7 @@ u8 Load_Param(void)
 }
 
 /*******************************************************************************
-Restore_OrigVal     恢复出厂参数
+Restore_OrigVal     restore the factory parameters
 *******************************************************************************/
 void Restore_OrigVal(void)
 {

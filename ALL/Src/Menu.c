@@ -24,7 +24,7 @@
 #define TITLE_H   223
 #define TITLE_L   3
 #define RowHeight 14
-#define MAX_FREQ  10                             /*输出模拟波形最大频率为20KHz*/
+#define MAX_FREQ  10                             /*the maximum analog output waveform frequency is 20KHz*/
 
 
 
@@ -52,17 +52,17 @@ uc8  Item_Base[8] = {0,7,13};
 
 
 //==============+======+======+======+======+======+======+======+======+======+
-//  电池状态    | 报警 | 全空 | 半空 | 半满 | 全满 | 充电 | 充满 |             |
+//  battery state    | alarm | empty | half empty | half full | full | charging | charged |             |
 //--------------+------+------+------+------+------+------+------+------+------+
-uc8  BT_S[][5] ={ ";<=", ";<=", ";&@", ";*@", ">`@", "\"#$", "\"#$"};// 符号串 |
-uc16 V_BT[]    ={  3000,  3400,  3700,  3850,  4200,  4200,  4200};  // 电压值 |
-uc16 BT_C[]    ={  RED,   YEL,   GRN,   GRN,   GRN,   CYN,   GRN };  // 颜色   |
+uc8  BT_S[][5] ={ ";<=", ";<=", ";&@", ";*@", ">`@", "\"#$", "\"#$"};// symbol string |
+uc16 V_BT[]    ={  3000,  3400,  3700,  3850,  4200,  4200,  4200};  // voltage value |
+uc16 BT_C[]    ={  RED,   YEL,   GRN,   GRN,   GRN,   CYN,   GRN };  // color   |
 //==============+======+======+======+======+======+======+======+======+======+
 
-//页面标题颜色
+//page title color
 uc16 Page_BackCol =  RED;
 uc16 Page_ForeCol =  WHT;
-/*============================页面选项颜色====================================*/
+/*============================Page option colors====================================*/
 //Page1_Menu        | CH_A  | CH_B | CH_C |TimeBase|Trigger|Cursors|X_Wondows|            
 //------------------+-------+------+------+--------+-------+-------+---------+
 uc16 CH_Col[] =     {  CYN,   YEL,   PUR,    ORN,     CYN,    RED,     CYN};
@@ -92,11 +92,11 @@ uc16 SAW_DATA[36] =  // Sawtooth wave data
    0xC57,0xCCC,0xD41,0xDB6,0xE2B,0xEA0,0xF15,0xF8A,0xFFF};   // 360
 
 //----------------+------------------------+-----------------+
-uc8 FnNote[][14]= {"File R/W OK!",          /*"文件操作完成"   */
-                   "File Ver Err",          /*"文件版本错误"   */
-                   "Not Found!  ",          /*"文件名不存在"   */
-                   "File R/W Err",          /*"文件操作错误"   */
-                   "Disk Busy!  ",          /*"磁盘读写错误"   */
+uc8 FnNote[][14]= {"File R/W OK!",          /*"file operation done"   */
+                   "File Ver Err",          /*"file version error"   */
+                   "Not Found!  ",          /*"file name does not exist"   */
+                   "File R/W Err",          /*"file operation error"   */
+                   "Disk Busy!  ",          /*"disk read/write error"   */
 };
 //----------------+------------------------+-----------------+
 
@@ -108,10 +108,10 @@ uc8 FileStr[][20] = {
 uc8 MeasStr[][8]  = {"Freq:","Duty:","Vrms:","Vavg:",
                      " Vpp:","Vmax:","Vmin:","Vbat:"};
 
-//-----------菜单项目标题-----------------------------------------------------//
+//-----------menu item titles-----------------------------------------------------//
 uc8 Menu_Str[][8] = {" Page1 ", "Oscillo", " Page2 ",
                      "Measure", " Page3 ", "Options"};
-//-----------菜单选项---------------------------------------------------------//
+//-----------menu items---------------------------------------------------------//
 uc8 Item_Str[][10]= {
   "  CH_A   ",  "  CH_B   ",  "  CH_C   ", 
   "TimeBase ",  "Trigger  ",  "Cursors   ",  "X_Window  ",
@@ -125,12 +125,12 @@ uc8 Options_Str[][10]={
   " Manage  ",  " Option  ",  " Setting ",  " tion    ",  " Info    ",
 };
 
-//-------------特定标示符-----------------------------------------------------//
+//-------------special identifiers-----------------------------------------------------//
 uc8  Cps_SYMB[][6]      = {"b", "a","_"};               //'~','-'
 uc8  Scale_SYMB[][6]    = {"c", "d"};                   //x1,x10
 uc8  Num_SYMB[][6]      = {"e", "f" ,"g" , "i" };       //"1", "2", "3", "F"
-uc8  SYMB_2[][6]        = {"f"   , "i"};                //方框‘2’ 和‘F’
-uc8  SYMB_T[][6]        = {"h"   , "i"};                //方框‘T’ 和‘F’
+uc8  SYMB_2[][6]        = {"f"   , "i"};                //box '2' and 'F'
+uc8  SYMB_T[][6]        = {"h"   , "i"};                //box 'T' and 'F'
 uc8  Math_Str[][6]      = {" -A ", " -B ", "A+B ", "A-B ",
                            "RecA", "RecB", "RecC"};
 uc8  Probe_Str[][7]     ={" X1   "," X10   "};
@@ -167,7 +167,7 @@ uc8  VolMenu_Str[][10]  ={"  10mV   ","  20mV   ","  50mV   ","  0.1V   ",
                           "  5.0V   ","   10V   "};
 uc8  VolMenu_10X[][10]  ={"  0.1V   ","  0.2V   ","  0.5V   ","  1.0V   ",
                           "  2.0V   ","  5.0V   ","   10V   ","   20V   ",
-                          "   50V   ","  100V   ",};// 垂直档字符串
+                          "   50V   ","  100V   ",};// vertical range strings
 uc8  VScale_Str[][6]    ={"10",   "20",   "50",   "100",  "200", 
                           "500",  "1000", "2000", "5000", "10000"};
 uc8  VScale_Str_10X[][6]={"100",   "200",   "500",   "1000",  "2000", 
@@ -186,7 +186,7 @@ uc8  TScale_Str[][8]   = { "1",    "2",     "5",     "10",    "20",   "50",   "1
                            "200",  "500",   "1000",  "2000",  "5000", "10000","20000",
                            "50000","100000","200000","500000","1000000", "2000000"}; 
 
-//--------------------------输出波形预分频--------------------------------------
+//--------------------------Output waveform prescaler--------------------------------------
 //----------+-------+-------+-------+-------+-------+-------+-------+-------+---
 uc16 FPSC[] = {  128,  128,   64,   64,   16,   16,    4,    4,
                    1,    1,    1,    1,    1,    1,    1,    1};
@@ -194,7 +194,7 @@ uc16 FPSC[] = {  128,  128,   64,   64,   16,   16,    4,    4,
 uc16 FARR[] = {56250,28125,22500,11250,22500, 9000, 18000,9000,
                14400, 7200, 3600, 1440,  720,  360,  144,   72};
 //----------+-------+-------+-------+-------+-------+-------+-------+-------+---
-//--------------------------输出模拟波形分频------------------------------------
+//--------------------------Output analog waveform divider------------------------------------
 uc16 Dac_Psc[12] = {4,    2,    2,   2,   2,    2,   2,   2,    2,   2,   2};
 uc16 Dac_Tim[12] = {10000,10000,4000,2000,1000, 400, 200, 100,  40,  100,  50};
 //                   0-us                       9--ms                    18--1s
@@ -208,7 +208,7 @@ uc32 TScale[]    = { 1,     2,    5,   10,    20,     50,
                      100, 200,  500,  1000, 2000,    5000,  10000, 20000, 50000, 
                      100000, 200000, 500000, 1000000, 2000000};                
 
-//---Title显示位置-----BAT| CH1| CH2| Ch3|  TB | TRI| AUTO--------------------//   
+//---Title display positions-----BAT| CH1| CH2| Ch3|  TB | TRI| AUTO--------------------//   
 uc16 Title_Posi_X[] = {  6,  30,  85, 140, 180, 240, 289,};  
 
 
@@ -238,11 +238,11 @@ uc8 PM3_Str[][13]={
  "          ",   "          ",
  "About:    ",   "          ", 
 };
-//====================Popmenu选项数目=========================
-//---Popmenu_1选项数目---CH1| CH2| CH3| TIME| TRI | CURS| WIN
+//====================Popmenu item counts=========================
+//---Popmenu_1 item counts---CH1| CH2| CH3| TIME| TRI | CURS| WIN
 uc8  PopMenu1_Base[]  = { 0,   5,  10,   13,   15,   21,  27};
-uc8  PopMenu1_Limit[] = { 5,   5,   3,    1,    6,    6,   3};//关闭T0 Fit
-//---Popmenu_3选项数目---FILE| WAVE| SYS | CAL | PRO| ABOUT
+uc8  PopMenu1_Limit[] = { 5,   5,   3,    1,    6,    6,   3};//turn off T0 Fit
+//---Popmenu_3 item counts---FILE| WAVE| SYS | CAL | PRO| ABOUT
 uc8  PopMenu3_Base[]  = { 0,    8,   11,    19,   21,   23}; 
 uc8  PopMenu3_Limit[] = { 8,    3,    8,     2,    2,    2};
 
@@ -251,7 +251,7 @@ u8   PopMenu2_Len = 18;
 u8   PopMenu3_Len = 18+1;
 
 //====================Menu1_Popmenu========================= 
-//--------------Popmenu选项上限------------------------
+//--------------Popmenu item upper limit------------------------
 
 sc16 Popmenu1_Limit1[]={
 //======+====+=====+======+=====+=====+=======+   
@@ -270,7 +270,7 @@ sc16 Popmenu1_Limit1[]={
 //WIN   POSI |DEPTH| EN | T0_Str
         7800,     3,    1,  2,                         
 };
-//--------------Popmenu选项下限------------------------
+//--------------Popmenu item lower limit------------------------
 sc16 PopMenu1_Limit2[]={ 
   1,  5,  0,   0,  0,           //CH1     VOL | POST| AC/DC| ENABLE | PROBE
   1,  5,  0,   0,  0,           //CH2     VOL | POST| AC/DC| ENABLE | PROBE
@@ -280,7 +280,7 @@ sc16 PopMenu1_Limit2[]={
   5,  5,  0,   2,  2,  0,       //Curs    T1  |  T2 |  EN_T|  V1 |  V2 |EN_V 
   0,  0,  0,   0,               //Win    POSI |DEPTH| EN   |   T0_Str
 };
-//--------------Popmenu选项默认值------------------------
+//--------------Popmenu item default value------------------------
 s16 PopMenu1_Value[]={
   7,  100,  0,  0,  0,        //CH1     VOL | POST| AC/DC| ENABLE | PROBE
   7,   85,  0,  0,  0,        //CH2     VOL | POST| AC/DC| ENABLE | PROBE
@@ -300,7 +300,7 @@ sc16 PopMenu1_CValue[]={
   0,    2,  0,  0,            //Win    POSI |DEPTH| EN           
 };
 
-//--------------Popmenu_Posi窗口位置------------------------ 
+//--------------Popmenu_Posi window position------------------------ 
 uc8 PopMenu1_Posi_Y[]={
    100,  70, 70,  60,  30,  20,  10,	
 }; 
@@ -322,7 +322,7 @@ uc8 MeasItem[][9]       = {"FREQ   ", "DUTY   ", "RMS    ", "Vavg  ", "VPP    ",
 uc8 MeasItem_Menu[][10] = {"  FREQ   ", "  DUTY   ", "  RMS    ", "  Vavg   ",
                            "  VPP    ", "  Max    ", "  Min    ", "  VBAT   "};
 
-uc16 PopMenu2_Limit1[]={1,  6,  1,    //上限  // 第二选项：7 ，6的话关闭VBat
+uc16 PopMenu2_Limit1[]={1,  6,  1,    //upper limit  // second option: 7; with 6, VBat is turned off
                         1,  6,  1,
                         1,  6,  1,
                         1,  6,  1,
@@ -354,7 +354,7 @@ uc8  PopMenu2_CValue[]={
 };
 
 //**************Menu3_Pop**************************************** 
-uc16 PopMenu3_Limit1[]={//上限 
+uc16 PopMenu3_Limit1[]={//upper limit 
   99, 99, 99, 99, 99, 99, 99, 99, //File   Pam | BMP | DAT | BUF | CSV | DAT |BUF 
   3,  15,  9,                     //Wave   TYPE| FRQ | DUTY| 
   9,  10, 30, 30, 1, 1, 1, 1,     //Sys    VOL | BK  | STANDBY   | PowerOff
@@ -362,7 +362,7 @@ uc16 PopMenu3_Limit1[]={//上限
   1,  1,
   1,  1,
 };
-uc16 PopMenu3_Limit2[]={// 下限
+uc16 PopMenu3_Limit2[]={// lower limit
   0,  0,  0,  0,  0,  0,  0,  0,
   0,  0,  1,  
   0,  1,  0, 0,	0, 0, 0, 0,
@@ -370,7 +370,7 @@ uc16 PopMenu3_Limit2[]={// 下限
   0,  0,
   0,  0,
 };
-u8 PopMenu3_Value[]={   //默认
+u8 PopMenu3_Value[]={   //default
   0,  0,  0,  0,  0,  0,  0,  0,
   0,  6,  5,  
   5,  5,  0, 0,	0, 0, 1, 1,
@@ -378,7 +378,7 @@ u8 PopMenu3_Value[]={   //默认
   0,  0,
   0,  0,
 };
-uc8 PopMenu3_CValue[]={ //默认
+uc8 PopMenu3_CValue[]={ //default
   0,  0,  0,  0,  0,  0,  0,  0,
   0,  6,  5,  
   5,  5,  0, 0,	0, 0, 1, 1,
@@ -390,7 +390,7 @@ uc8 PopMenu3_CValue[]={ //默认
 
 
 /*******************************************************************************
-show menu: 显示主菜单标题
+show menu: show the main menu titles
 *******************************************************************************/
 void Show_Menu(void)
 {
@@ -403,12 +403,12 @@ void Show_Menu(void)
     menu.iflag |= UPD;
     Background=CYN; 
     Foreground=WHT;
-    Clear_Label_R(DAR);                                //擦除右栏  
-    Draw_Circle_D(Page_BackCol,  Menu_X, Menu_Y, 38, 53, 56);  //画菜单标题页数矩形框
+    Clear_Label_R(DAR);                                //erase the right column  
+    Draw_Circle_D(Page_BackCol,  Menu_X, Menu_Y, 38, 53, 56);  //draw the menu title page number rectangle
     ptr=(u8*)&Menu_Str[menu.current*2];
     Background=Page_BackCol; 
     Foreground=Page_ForeCol;     
-    //------显示主页名称------------ 
+    //------show main page name------------ 
     Sy =Menu_Y+20 ; 
     Sx =Menu_X;
     PrintStr(PRN, ptr);
@@ -443,13 +443,13 @@ void Show_Menu(void)
         rowh+=RowHeight;
         Draw_Rectangle(Background, Menu_X+8, ITEM_Y-rowh, 3, 49); 
       }
-      Show_Item(k);                         //max=16  item+n为Pop的第k项
+      Show_Item(k);                         //max=16  item+n is the k-th item of the Pop
     }
   }
 }
 
 /*******************************************************************************
- show item : 显示主菜单子项表    输入参数 ：主菜单当前子项
+ show item : show the sub-item table of the main menu    Input: current sub-item of the main menu
 *******************************************************************************/
 void Show_Item(u8 k)
 {
@@ -460,14 +460,14 @@ void Show_Item(u8 k)
     switch (k){
     case CH1:
       wink = PRN;
-      //wink = (PopMenu1_Value[CH1_Probe])? PRN : VOID; //F模式时，字体半消隐
+      //wink = (PopMenu1_Value[CH1_Probe])? PRN : VOID; //In F mode, the font is half blanked
       Sy=ITEM_Y-rowh+3;
       Str1 = (u8*)VolMenu_10X[PopMenu1_Value[CH1_Vol]];
       Str2 = (u8*)VolMenu_Str[PopMenu1_Value[CH1_Vol]];
       PrintStr6x8(wink, PopMenu1_Value[CH1_Probe]? Str1 : Str2);
       Sy=ITEM_Y-rowh;
-      Draw_Circle_S(CH_Col[k], Menu_X, Sy, 28, 6);  //画项目栏颜色
-      wink = (PopMenu1_Value[CH1_Probe])? INV : INV;  //F模式时，字体半消隐
+      Draw_Circle_S(CH_Col[k], Menu_X, Sy, 28, 6);  //draw the item bar color
+      wink = (PopMenu1_Value[CH1_Probe])? INV : INV;  //In F mode, the font is half blanked
       Draw_Circle_D(CH_Col[k], Title_Posi_X[k+1]+8, TITLE_H+2, 11, 2, 7*6);
       SetColor(DAR,CH_Col[k]);
       DispStr10x14(Title_Posi_X[k+1]-3, TITLE_H+2, SYMB,
@@ -480,15 +480,15 @@ void Show_Item(u8 k)
              (u8*)(Cps_SYMB[PopMenu1_Value[CH1_Coupl]]));
       break;  
     case CH2:
-      //wink = (PopMenu1_Value[CH2_Probe])? PRN : VOID; //F模式时，字体半消隐
+      //wink = (PopMenu1_Value[CH2_Probe])? PRN : VOID; //In F mode, the font is half blanked
       Sy=ITEM_Y-rowh+3;
       Str1 = (u8*)VolMenu_10X[PopMenu1_Value[CH2_Vol]];
       Str2 = (u8*)VolMenu_Str[PopMenu1_Value[CH2_Vol]];
       PrintStr6x8(wink, PopMenu1_Value[CH2_Probe]? Str1 : Str2);
       Sy=ITEM_Y-rowh;
-      Draw_Circle_S(CH_Col[k], Menu_X, Sy, 28, 6);  //画项目栏颜色
+      Draw_Circle_S(CH_Col[k], Menu_X, Sy, 28, 6);  //draw the item bar color
       SetColor(DAR,CH_Col[k]);
-      wink = (PopMenu1_Value[CH2_Probe])? INV : INV;  //F模式时，字体半消隐
+      wink = (PopMenu1_Value[CH2_Probe])? INV : INV;  //In F mode, the font is half blanked
       Draw_Circle_D(CH_Col[k], Title_Posi_X[k+1]+8, TITLE_H+2, 11, 2, 7*6);
       DispStr10x14(Title_Posi_X[k+1]-3, TITLE_H+2, SYMB,
                   (PopMenu1_Value[CH2_Probe]?(u8*)("A"):(u8*)("B")));
@@ -500,18 +500,18 @@ void Show_Item(u8 k)
              (u8*)(Cps_SYMB[PopMenu1_Value[CH2_Coupl]]));               
       break;
     case CH3: 
-      Draw_Circle_S(CH_Col[k], Menu_X, Sy, 14, 6);  //画项目栏颜色
+      Draw_Circle_S(CH_Col[k], Menu_X, Sy, 14, 6);  //draw the item bar color
       SetColor(DAR,CH_Col[k]);    
       Draw_Circle_D(CH_Col[k], Title_Posi_X[k+1]+8, TITLE_H+2, 11, 2, 5*6-1);
       DispStr6x8(Title_Posi_X[k+1]+12, TITLE_H+2, INV, (PopMenu1_Value[CH3_Enable]?
                 (u8*)("Hide"):(u8*)(Math_Str[PopMenu1_Value[CH3_Type]])));
       break;
     case TIMEBASE:        
-      wink = (PopMenu1_Value[TIM_Fit])? PRN : VOID; //F模式时，字体半消隐
+      wink = (PopMenu1_Value[TIM_Fit])? PRN : VOID; //In F mode, the font is half blanked
       Sy=ITEM_Y-rowh+3;
       PrintStr6x8(wink, (u8*)&TimeBaseMenu_Str[PopMenu1_Value[TIM_Base]]);
       Sy=ITEM_Y-rowh;
-      Draw_Circle_S(CH_Col[k], Menu_X, Sy, 28, 6);  //画项目栏颜色
+      Draw_Circle_S(CH_Col[k], Menu_X, Sy, 28, 6);  //draw the item bar color
       SetColor(DAR,CH_Col[k]);
       DispStr(Title_Posi_X[k+1], TITLE_H+2, SYMB,
              (PopMenu1_Value[TIM_Fit]?(u8*)("_"):(u8*)("i")));
@@ -543,60 +543,60 @@ void Show_Item(u8 k)
       Update_Status();
       break;
     case COURSOR:
-      Draw_Circle_S(CH_Col[k], Menu_X, Sy, 14, 6);//画项目栏颜色
+      Draw_Circle_S(CH_Col[k], Menu_X, Sy, 14, 6);//draw the item bar color
       break;
     case WINDOWS:
-      Draw_Circle_S(CH_Col[k], Menu_X, Sy, 14, 6);//画项目栏颜色
+      Draw_Circle_S(CH_Col[k], Menu_X, Sy, 14, 6);//draw the item bar color
       break;
- //-------------------第三页------------------------------------------
+ //-------------------Page 3------------------------------------------
     case FILE:
-      Sx=Menu_X+8;                                //菜单标题
+      Sx=Menu_X+8;                                //menu title
       Sy=ITEM_Y-rowh+3;
       PrintStr6x8(PRN, (u8*)&Options_Str[k-FILE]);
       Sy=ITEM_Y-rowh;
-      Draw_Circle_S(P3Menu_Col[0], Menu_X, Sy, 28, 6);//画项目栏颜色
+      Draw_Circle_S(P3Menu_Col[0], Menu_X, Sy, 28, 6);//draw the item bar color
       break;
     case WAVE:
-      Sx=Menu_X+8;                                //菜单标题
+      Sx=Menu_X+8;                                //menu title
       Sy=ITEM_Y-rowh+3; 
       PrintStr6x8(PRN, (u8*)&Options_Str[k-FILE]);
       Sy=ITEM_Y-rowh;
-      Draw_Circle_S(P3Menu_Col[1], Menu_X, Sy, 28, 6);//画项目栏颜色
+      Draw_Circle_S(P3Menu_Col[1], Menu_X, Sy, 28, 6);//draw the item bar color
       break;
     case SYSTEM:
-      Sx=Menu_X+8;                                //菜单标题
+      Sx=Menu_X+8;                                //menu title
       Sy=ITEM_Y-rowh+3;      
       PrintStr6x8(PRN, (u8*)&Options_Str[k-FILE]);
       Sy=ITEM_Y-rowh;
-      Draw_Circle_S(P3Menu_Col[2], Menu_X, Sy, 28, 6);//画项目栏颜色
+      Draw_Circle_S(P3Menu_Col[2], Menu_X, Sy, 28, 6);//draw the item bar color
       break;
     case CALIBRATION:
-      Sx=Menu_X+8;                                //菜单标题
+      Sx=Menu_X+8;                                //menu title
       Sy=ITEM_Y-rowh+3;      
       PrintStr6x8(PRN, (u8*)&Options_Str[k-FILE]);
       Sy=ITEM_Y-rowh;
-      Draw_Circle_S(P3Menu_Col[3], Menu_X, Sy, 28, 6);      //画项目栏颜色
+      Draw_Circle_S(P3Menu_Col[3], Menu_X, Sy, 28, 6);      //draw the item bar color
       break;
     case PRO:
       Sy=ITEM_Y-rowh+3;
       PrintStr6x8(PRN, (u8*)&Options_Str[k-FILE]);
       Sy=ITEM_Y-rowh;
-      Draw_Circle_S(P3Menu_Col[4], Menu_X, Sy, 28, 6);      //画项目栏颜色
+      Draw_Circle_S(P3Menu_Col[4], Menu_X, Sy, 28, 6);      //draw the item bar color
       break;
     case ABOUT:
-      Draw_Circle_S(P3Menu_Col[5], Menu_X, Sy, 14, 6);      //画项目栏颜色
+      Draw_Circle_S(P3Menu_Col[5], Menu_X, Sy, 14, 6);      //draw the item bar color
       break;
     }
     rowh++;
     x=Menu_X+2;
     y=ITEM_Y-rowh;
-    for(j=0; j<58; j++){                          //黑线间隔
+    for(j=0; j<58; j++){                          //black line spacing
       SetPosi(x++, y);
       SetPixel(BLK);
     }
 }
 /*******************************************************************************
-Show_Item_One : 显示主菜单子项表    输入参数 ：主菜单当前子项
+Show_Item_One : show the sub-item table of the main menu    Input: current sub-item of the main menu
 *******************************************************************************/
 void Show_Item_One(u8 k)
 {
@@ -616,7 +616,7 @@ void Show_Item_One(u8 k)
       Str2 = (u8*)VolMenu_Str[PopMenu1_Value[CH1_Vol]];
       PrintStr6x8(wink, PopMenu1_Value[CH1_Probe]? Str1 : Str2);
       Sy=ITEM_Y-rowh;
-      Draw_Circle_S(CH_Col[k], Menu_X, Sy, 28, 6);  //画项目栏颜色
+      Draw_Circle_S(CH_Col[k], Menu_X, Sy, 28, 6);  //draw the item bar color
       
       break;  
     case CH2:
@@ -631,7 +631,7 @@ void Show_Item_One(u8 k)
       Str2 = (u8*)VolMenu_Str[PopMenu1_Value[CH2_Vol]];
       PrintStr6x8(wink, PopMenu1_Value[CH2_Probe]? Str1 : Str2);
       Sy=ITEM_Y-rowh-1;
-      Draw_Circle_S(CH_Col[k], Menu_X, Sy, 28, 6);  //画项目栏颜色              
+      Draw_Circle_S(CH_Col[k], Menu_X, Sy, 28, 6);  //draw the item bar color              
       break;
   case TIMEBASE:
       wink = PRN;
@@ -643,7 +643,7 @@ void Show_Item_One(u8 k)
       Foreground=BLK;
       PrintStr6x8(wink, (u8*)&TimeBaseMenu_Str[PopMenu1_Value[TIM_Base]]);
       Sy=ITEM_Y-rowh-3;
-      Draw_Circle_S(CH_Col[k], Menu_X, Sy, 28, 6);  //画项目栏颜色
+      Draw_Circle_S(CH_Col[k], Menu_X, Sy, 28, 6);  //draw the item bar color
       break;
   case TRIGGER:
       wink = PRN;
@@ -664,7 +664,7 @@ void Show_Item_One(u8 k)
     
 }
 /*******************************************************************************
- Show_Title: 显示标题栏    
+ Show_Title: show the title bar    
 *******************************************************************************/
 void Show_Title(void)
 {
@@ -674,7 +674,7 @@ void Show_Title(void)
   for(k=0;k<7;k++){
     switch (k){
     case CH1:
-      wink = (PopMenu1_Value[CH1_Probe])? INV : INV; //F模式时，字体半消隐
+      wink = (PopMenu1_Value[CH1_Probe])? INV : INV; //In F mode, the font is half blanked
       Draw_Circle_D(CH_Col[k], Title_Posi_X[k+1]+8, TITLE_H+2, 11, 2, 7*6);
       SetColor(DAR,CH_Col[k]);
       DispStr10x14(Title_Posi_X[k+1]-3, TITLE_H+2, SYMB,
@@ -725,7 +725,7 @@ void Show_Title(void)
       Sx=Title_Posi_X[k+1];
       Sy=TITLE_H+2;
       Draw_Circle_D(CH_Col[PopMenu1_Value[TRI_Ch]], 
-                    Title_Posi_X[k+1]-3, TITLE_H+2, 11, 2, 6*6+1);//前景边框 
+                    Title_Posi_X[k+1]-3, TITLE_H+2, 11, 2, 6*6+1);//foreground border 
       if(PopMenu1_Value[TRI_Fit])PrintStr6x8(INV, "Trig");
       else{ 
         PrintStr6x8(INV, "Trig");
@@ -756,7 +756,7 @@ void Show_Title(void)
   }
 }
 /*******************************************************************************
-显示子菜单窗口目录 
+show the directory of the sub menu window 
 *******************************************************************************/
 void Show_PopMenu(u8 Cur_Item)
 {
@@ -767,7 +767,7 @@ void Show_PopMenu(u8 Cur_Item)
   
   memset(ptr,0,80);
   switch (menu.current){
-    //----------------------------第一页菜单----------------------------------//
+    //----------------------------Page 1 menu----------------------------------//
   case Oscillo:
     j=menu.menu_index[menu.current];
     Cur_Limit=PopMenu1_Limit[j];
@@ -840,7 +840,7 @@ void Show_PopMenu(u8 Cur_Item)
     case WINDOWS:
       index++;
       Windows_Flag |=UPD;
-      Update_Windows();  //窗口位置处理，popmenu1_value有更新
+      Update_Windows();  //window position handling, popmenu1_value has been updated
       sprintf((char*)ptr3,"%3d",PopMenu1_Value[WIN_Posi]);
       strcat((char*)ptr3,"  ");
       memcpy(&ptr,ptr3,5);
@@ -851,7 +851,7 @@ void Show_PopMenu(u8 Cur_Item)
     }
     PMenu_Pop(Cur_Limit,Cur_Item,ptr1,10,ptr);
     break;
-    //---------------------------第二页菜单----------------------------------//
+    //---------------------------Page 2 menu----------------------------------//
   case Measure:
     j=menu.menu_index[menu.current];
     Cur_Limit=3;
@@ -861,10 +861,10 @@ void Show_PopMenu(u8 Cur_Item)
     memcpy(&ptr[LEN],(u8*)&MeasItem[PopMenu2_Value[index++]],LEN-4);
     ptr[2*LEN-2]=0;
     memcpy(&ptr[2*LEN],(u8*)&Swintch1[PopMenu2_Value[index]],LEN-4);
-    if(j<5) //最后一项，电池电压项目无子窗口
+    if(j<5) //last item, the battery voltage item has no sub-window
     PMenu_Pop(Cur_Limit,Cur_Item,ptr1,10,ptr);
     break;
-    //---------------------------第三页菜单-----------------------------------//
+    //---------------------------Page 3 menu-----------------------------------//
   case Option:
     item=menu.menu_index[menu.current]; 
     j=Item_Base[menu.current]+item;
@@ -934,7 +934,7 @@ void Show_PopMenu(u8 Cur_Item)
 }
 
 /*******************************************************************************
-显示第二页测量菜单 
+show the second page measurement menu 
 *******************************************************************************/
 void Show_Measure(void)
 {
@@ -965,7 +965,7 @@ void Show_Measure(void)
     if(k==5){
       DispStr6x8(Sx+2, Sy,  PRN, "         ");
       Sx=Menu_X+6;
-      DispStr6x8(Sx+2, Sy, SYMB, "':");         //显示电池符号 
+      DispStr6x8(Sx+2, Sy, SYMB, "':");         //show the battery symbol 
       Sx=Menu_X+21;
       Sy=ITEM_Y-rowh;
       if(Info(P_VUSB)>4200){
@@ -983,16 +983,16 @@ void Show_Measure(void)
     Sy=ITEM_Y-rowh;
     if(k<5)PrintStr(PRN, "       ");
     MeasureStr(source,type);
-    //===画通道颜色====可调用Dreaw_Circle_S()画圆角  
+    //===Draw the channel color====Dreaw_Circle_S() can be called to draw rounded corners  
     Sx=Menu_X+8;Sy=ITEM_Y-rowh+3;
     if(k<5){
       DispStr6x8(Sx, Sy, PRN, NumStr);    
-      Draw_Circle_S(CH_Col[source], Menu_X, ITEM_Y-rowh, 28, 6);//画项目栏颜色
+      Draw_Circle_S(CH_Col[source], Menu_X, ITEM_Y-rowh, 28, 6);//draw the item bar color
     }
     else if(k==5) Draw_Circle_S(CH_Col[source], Menu_X, ITEM_Y-rowh+14, 14, 6);
     //==============
     rowh++;
-    x=Menu_X+2; //Menu间隔黑线
+    x=Menu_X+2; //Menu spacing black line
     y=ITEM_Y-rowh;
     if(k<5)
       for(j=0; j<58; j++){
@@ -1004,7 +1004,7 @@ void Show_Measure(void)
 }
 
 /*******************************************************************************
-窗口目录处理 
+window directory handling 
 *******************************************************************************/
 void PMenu_Proc(u8 mode,u8 Cur_Item,u8 step)
 {
@@ -1015,17 +1015,17 @@ void PMenu_Proc(u8 mode,u8 Cur_Item,u8 step)
     Label_Flag|=UPD;
   }
   switch (menu.current){
-  //------------------------------第一页菜单----------------------------------//
+  //------------------------------Page 1 menu----------------------------------//
   case Oscillo:
     j=menu.menu_index[menu.current];
     index=PopMenu1_Base[j]+Cur_PopItem-1;
-    //---------------加模式---------------
+    //---------------add mode---------------
     if (mode==add){ 
-     // +++++++++index不为Threshold时++++++++++++++++
+     // +++++++++when index is not Threshold++++++++++++++++
       if(index != TRI_Ch1){   
-        if(index>TRI_Fit)index++; //因为过了tri2，所以index+1
+        if(index>TRI_Fit)index++; //because tri2 has been passed, index+1
         limit=Popmenu1_Limit1[index]-step;
-        if(index==CH1_Posi){     //Ch1位置上调模式
+        if(index==CH1_Posi){     //Ch1 position increase mode
           if((PopMenu1_Value[CH1_Posi]<195)
              &&((PopMenu1_Value[TRI_Ch1]+PopMenu1_Value[CH1_Posi])>195+step)){
             PopMenu1_Value[TRI_Ch1]--;
@@ -1033,7 +1033,7 @@ void PMenu_Proc(u8 mode,u8 Cur_Item,u8 step)
           }else if(PopMenu1_Value[CH1_Posi]<limit)
             PopMenu1_Value[CH1_Posi]++;
         }
-        else if(index==CH2_Posi){//Ch2位置上调模式
+        else if(index==CH2_Posi){//Ch2 position increase mode
           if((PopMenu1_Value[CH2_Posi]<195)
              &&((PopMenu1_Value[TRI_Ch2]+PopMenu1_Value[CH2_Posi])>195+step)){
             PopMenu1_Value[TRI_Ch2]--;
@@ -1042,7 +1042,7 @@ void PMenu_Proc(u8 mode,u8 Cur_Item,u8 step)
             PopMenu1_Value[CH2_Posi]++;
         }
        else if(index==WIN_Posi){
-         switch(PopMenu1_Value[WIN_Depth]){ //不同采样深度WIN_Posi的限制
+         switch(PopMenu1_Value[WIN_Depth]){ //WIN_Posi limits for the different sample depths
          case 0:
            limit = 774-55; 
            break;
@@ -1062,23 +1062,23 @@ void PMenu_Proc(u8 mode,u8 Cur_Item,u8 step)
            else if(PopMenu1_Value[index]<limit)PopMenu1_Value[index]+=5;
          }
        } 
-        else if(PopMenu1_Value[index]<limit){   //其他选项上调模式
+        else if(PopMenu1_Value[index]<limit){   //other options increase mode
           if(step!=0) PopMenu1_Value[index]+=step;
           else        PopMenu1_Value[index]++;
-        }else if(!PopMenu3_Value[SYS_ItemCyc]) {//选项循环模式
+        }else if(!PopMenu3_Value[SYS_ItemCyc]) {//option wrap-around mode
           if((index!=CH1_Vol)&&(index!=CH2_Vol)&&(index!=TIM_Base))
             PopMenu1_Value[index]=PopMenu1_Limit2[index];
         }
       }
-      //++++++++index为Threshold时+++++++++++
+      //++++++++when index is Threshold+++++++++++
       else{           
-        if(PopMenu1_Value[TRI_Ch]){   //trigger为ch2是，对应的值处理  
+        if(PopMenu1_Value[TRI_Ch]){   //when the trigger is ch2, handle the corresponding value  
           if((PopMenu1_Value[TRI_Ch2]+PopMenu1_Value[CH2_Posi])<195+step){
             if(step!=0) PopMenu1_Value[TRI_Ch2]+=step;
             else        PopMenu1_Value[TRI_Ch2]++;
           }
         }
-        else{                         //trigger为ch1是，对应的值处理
+        else{                         //when the trigger is ch1, handle the corresponding value
           if((PopMenu1_Value[TRI_Ch1]+PopMenu1_Value[CH1_Posi])<195+step){
             if(step!=0) PopMenu1_Value[TRI_Ch1]+=step;
             else        PopMenu1_Value[TRI_Ch1]++;
@@ -1086,9 +1086,9 @@ void PMenu_Proc(u8 mode,u8 Cur_Item,u8 step)
         }
       }     
     }
-    //-------------减模式 ------------------
+    //-------------subtract mode ------------------
     else{
-      if(index != TRI_Ch1){           // index不为Threshold时
+      if(index != TRI_Ch1){           // when index is not Threshold
         if(index>TRI_Fit)index++;
         limit=PopMenu1_Limit2[index]+step;
         
@@ -1123,8 +1123,8 @@ void PMenu_Proc(u8 mode,u8 Cur_Item,u8 step)
             PopMenu1_Value[index]=Popmenu1_Limit1[index];
         }
       }
-      else{                                // index为Threshold时
-        if(PopMenu1_Value[TRI_Ch]){        //trigger为ch2是，对应的值处理  
+      else{                                // when index is Threshold
+        if(PopMenu1_Value[TRI_Ch]){        //when the trigger is ch2, handle the corresponding value  
           if((PopMenu1_Value[TRI_Ch2]+PopMenu1_Value[CH2_Posi])>5+step){
             if(step!=0) PopMenu1_Value[TRI_Ch2]-=step;
             else        PopMenu1_Value[TRI_Ch2]--;
@@ -1138,10 +1138,10 @@ void PMenu_Proc(u8 mode,u8 Cur_Item,u8 step)
         }         
       } 
     }
-    if(index==CH1_Vol || index == CH2_Vol) Update[V1F] |= UPD ;  //更新V1-V2
+    if(index==CH1_Vol || index == CH2_Vol) Update[V1F] |= UPD ;  //update V1-V2
     if(index==TIM_Base)                    Update[T1F] |= UPD ;
     break;
- //------------------------------第二页菜单----------------------------------//
+ //------------------------------Page 2 menu----------------------------------//
  case Measure:
       j=menu.menu_index[menu.current];
       index=3*j+Cur_PopItem-1;               //popmenu2_base[j]
@@ -1162,7 +1162,7 @@ void PMenu_Proc(u8 mode,u8 Cur_Item,u8 step)
         }
       }
     break;
- //------------------------------第三页菜单----------------------------------//   
+ //------------------------------Page 3 menu----------------------------------//   
   case Option:
       item=menu.menu_index[menu.current];  
       index=PopMenu3_Base[item]+Cur_PopItem-1;
@@ -1196,23 +1196,23 @@ void PMenu_Proc(u8 mode,u8 Cur_Item,u8 step)
   Update_Proc();
 }
 /*******************************************************************************
-主菜单项目处理，单击按键处理
+main menu item handling, click key handling
 *******************************************************************************/
 void Item_Proc(u8 mode)
 {
   u16 j, index;
   menu.iflag|=UPD;  
-  switch (menu.current){                  //当面菜单页
-//------------------------------第一页菜单------------------------------------//  
+  switch (menu.current){                  //current menu page
+//------------------------------Page 1 menu------------------------------------//  
   case Oscillo:
-    j=menu.menu_index[menu.current];      //当前菜单项目
-    index=PopMenu1_Base[j];               //当前子窗口第一项
+    j=menu.menu_index[menu.current];      //current menu item
+    index=PopMenu1_Base[j];               //first item of the current sub-window
     
     switch (j){    
     case TRIGGER: 
       index+=2;
-    case CH1:       Update[V1F] |= UPD ;  //更新V1-V2
-    case CH2:       Update[V1F] |= UPD ;  //更新V1-V2
+    case CH1:       Update[V1F] |= UPD ;  //update V1-V2
+    case CH2:       Update[V1F] |= UPD ;  //update V1-V2
     case TIMEBASE:  Update[T1F] |= UPD ;
       if(mode==add){
         if(PopMenu1_Value[index]<Popmenu1_Limit1[index])
@@ -1235,9 +1235,9 @@ void Item_Proc(u8 mode)
       break;  
     }
     break;
-//------------------------------第二页菜单------------------------------------//     
+//------------------------------Page 2 menu------------------------------------//     
   case Measure:
-    j=menu.menu_index[menu.current];        //当前菜单项目
+    j=menu.menu_index[menu.current];        //current menu item
     index = j*3+1;
     if(mode==add){
       if(PopMenu2_Value[index]<PopMenu2_Limit1[1])
@@ -1251,29 +1251,29 @@ void Item_Proc(u8 mode)
       else if(!PopMenu3_Value[SYS_MenuCyc])
           PopMenu2_Value[index] = PopMenu2_Limit1[index];
     }    
-    Show_Measure();                         //刷新显示
+    Show_Measure();                         //refresh the display
     break;
- //------------------------------第三页菜单-----------------------------------//    
+ //------------------------------Page 3 menu-----------------------------------//    
   case Option:
     break;
   default:
     break;
   }
-  Update_Proc();                            //刷新单击操作
+  Update_Proc();                            //refresh the click operation
 }
 
 /*******************************************************************************
-子菜单垂直滑动处理
+sub menu vertical slide handling
 *******************************************************************************/
 void Vertical_Slide(u8 mode)
 {
   u16 j, index;
   
-  switch (menu.current){                    //当面菜单页
-//------------------------------第一页菜单------------------------------------//  
+  switch (menu.current){                    //current menu page
+//------------------------------Page 1 menu------------------------------------//  
   case Oscillo:
-    j=menu.menu_index[menu.current];       //当前菜单项目
-    index=PopMenu1_Base[j]+1;              //当前子窗口第一项
+    j=menu.menu_index[menu.current];       //current menu item
+    index=PopMenu1_Base[j]+1;              //first item of the current sub-window
     
     switch (j){    
     case TRIGGER: 
@@ -1367,7 +1367,7 @@ void Vertical_Slide(u8 mode)
 }
 
 /*******************************************************************************
-单一对应更新处理 
+one-to-one update handling 
 *******************************************************************************/
 void Update_Proc(void)
 {
@@ -1377,32 +1377,32 @@ void Update_Proc(void)
     Label_Flag|=UPD;
   }
   switch (menu.current){
-//------------------------------第一页菜单------------------------------------//
+//------------------------------Page 1 menu------------------------------------//
   case Oscillo:
     j=menu.menu_index[menu.current];
     index=PopMenu1_Base[j];
     switch (j){
     case CH1:  
       if((Status != STOP)){
-      StateA = PopMenu1_Value[CH1_Enable]? GND : ACT ;  //Ch1接地或激活状态 
-      GainA  = PopMenu1_Value[CH1_Vol]%5;               //？？？？
-      KindA  = PopMenu1_Value[CH1_Vol]/5;               //Ch1选择低压或高压量程
-      CouplA = ((PopMenu1_Value[CH1_Coupl])? DC : AC);  //AC/DC耦合方式
-      __Ctrl(AiRANGE, KindA+CouplA+StateA);             //Ch1状态刷新
+      StateA = PopMenu1_Value[CH1_Enable]? GND : ACT ;  //Ch1 grounded or active state 
+      GainA  = PopMenu1_Value[CH1_Vol]%5;               //????
+      KindA  = PopMenu1_Value[CH1_Vol]/5;               //Ch1 select low voltage or high voltage range
+      CouplA = ((PopMenu1_Value[CH1_Coupl])? DC : AC);  //AC/DC coupling mode
+      __Ctrl(AiRANGE, KindA+CouplA+StateA);             //Ch1 state refresh
       }
-      ParamTab[P1x2]=2*(PopMenu1_Value[CH1_Posi]);      //Ch1游标位置 
+      ParamTab[P1x2]=2*(PopMenu1_Value[CH1_Posi]);      //Ch1 cursor position 
       ParamTab[W1F]=PopMenu1_Value[CH1_Enable]? B_HID : L_HID;  //Ch1 show_hide 
-      AiPosi(PopMenu1_Value[CH1_Posi]);                 //Ch1硬件对应位置
+      AiPosi(PopMenu1_Value[CH1_Posi]);                 //Ch1 hardware position
       k=(PopMenu1_Value[TRI_Ch])?PopMenu1_Value[TRI_Ch2]:PopMenu1_Value[TRI_Ch1];
       l=(PopMenu1_Value[TRI_Ch])?ParamTab[P2x2]:ParamTab[P1x2]; 
       ParamTab[VTx2]=l+2*k;
       ParamTab[VTC]=CH_Col[PopMenu1_Value[TRI_Ch]];
       ParamTab[VTF]=(PopMenu1_Value[TRI_Enable])? L_HID : W_HID;
-      if(Cur_PopItem==2)Update[W1F]|=UPD;               //游标刷新标志
+      if(Cur_PopItem==2)Update[W1F]|=UPD;               //cursor refresh flag
       break;
     case CH2:
       if((Status != STOP)){
-      StateB = PopMenu1_Value[CH2_Enable]? GND : ACT ;  //Ch2接地或激活状态  
+      StateB = PopMenu1_Value[CH2_Enable]? GND : ACT ;  //Ch2 grounded or active state  
       GainB  = PopMenu1_Value[CH2_Vol]%5; 
       KindB  = PopMenu1_Value[CH2_Vol]/5;
       CouplB = ((PopMenu1_Value[CH2_Coupl])? DC : AC);
@@ -1424,7 +1424,7 @@ void Update_Proc(void)
       if(Cur_PopItem==2)Update[W3F]|=UPD;
       break;
     case TIMEBASE:
-      Set_Base(PopMenu1_Value[TIM_Base]);              //硬件设置扫描时基档位
+      Set_Base(PopMenu1_Value[TIM_Base]);              //hardware: set the scan time base range
       break;
     case TRIGGER:
       k=(PopMenu1_Value[TRI_Ch])?PopMenu1_Value[TRI_Ch2]:PopMenu1_Value[TRI_Ch1];
@@ -1450,7 +1450,7 @@ void Update_Proc(void)
       if(Cur_PopItem==5)Update[V2F]|=UPD;
       if(Cur_PopItem==1)Update[T1F]|=UPD;
       if(Cur_PopItem==2)Update[T2F]|=UPD;
-      if(Cur_PopItem==6)Update[V1F]|=UPD ;            //更新V1-V2
+      if(Cur_PopItem==6)Update[V1F]|=UPD ;            //update V1-V2
       break;
     case WINDOWS:
       index++;
@@ -1470,13 +1470,13 @@ void Update_Proc(void)
           break;  
         }
       ParamTab[T0F] =PopMenu1_Value[WIN_Enable];
-      if(Status != STOP)ADC_Start();                    //重新开始ADC扫描采样
+      if(Status != STOP)ADC_Start();                    //restart ADC scan sampling
       break;
     default:
       break;
     }
     break;
-//------------------------------第二页菜单------------------------------------//   
+//------------------------------Page 2 menu------------------------------------//   
   case Measure:
     j=menu.menu_index[menu.current];
     switch(j){
@@ -1484,7 +1484,7 @@ void Update_Proc(void)
       break;
     }
     break;
-//------------------------------第三页菜单------------------------------------//    
+//------------------------------Page 3 menu------------------------------------//    
   case Option: 
     j= 7+6+menu.menu_index[menu.current];
     index=PopMenu3_Base[menu.menu_index[menu.current]];
@@ -1492,15 +1492,15 @@ void Update_Proc(void)
     case FILE: 
       break;
     case WAVE:      
-      if(Cur_PopItem==1){                                    //波形类型选项
-        if(PopMenu3_Value[WAVE_Type]==0){                    //脉冲
+      if(Cur_PopItem==1){                                    //waveform type options
+        if(PopMenu3_Value[WAVE_Type]==0){                    //pulse
           __Ctrl(OUT_PSC, FPSC[PopMenu3_Value[WAVE_Freq]]);  // 72MHz/72 = 1MHz 
           __Ctrl(OUT_ARR, FARR[PopMenu3_Value[WAVE_Freq]]);  // 1MHz/100 = 10KHz 
           __Ctrl(OUT_WTH, FARR[PopMenu3_Value[WAVE_Freq]]*PopMenu3_Value[WAVE_Duty]/10); 
-          __Ctrl(OUT_MOD, PULSED);                           // 设定脉冲输出模式
+          __Ctrl(OUT_MOD, PULSED);                           // set the pulse output mode
         }
-        else{                                         //模拟波形输出
-         if(PopMenu3_Value[WAVE_Freq] > MAX_FREQ){    //模拟波形输出不超过20KHz
+        else{                                         //analog waveform output
+         if(PopMenu3_Value[WAVE_Freq] > MAX_FREQ){    //analog waveform output must not exceed 20KHz
              PopMenu3_Value[WAVE_Freq] = MAX_FREQ ;   //20KHz
           }
           __Ctrl(OUT_MOD, DISABLE);
@@ -1518,7 +1518,7 @@ void Update_Proc(void)
           }
           __Ctrl(OUT_MOD, ANALOG);
           PopMenu3_Value[WAVE_Duty] = 5; //Duty =50% 
-          Show_PopMenu(Cur_PopItem);     //当输出波形不为方波时，Duty刷新为50%   
+          Show_PopMenu(Cur_PopItem);     //when the output waveform is not a square wave, reset Duty to 50%   
         }
       }
       if(Cur_PopItem==2){
@@ -1539,14 +1539,14 @@ void Update_Proc(void)
             __Ctrl(OUT_BUF, WaveOut_Date(PopMenu3_Value[WAVE_Type])); 
           }
           else{
-            __Ctrl(OUT_CNT, 180);                 // 模拟输出周期(每周期180点)
+            __Ctrl(OUT_CNT, 180);                 // analog output period (180 points per period)
             TIM_DA->PSC = Dac_Psc[PopMenu3_Value[WAVE_Freq]] - 1;
             __Ctrl(DAC_TIM, Dac_Tim[PopMenu3_Value[WAVE_Freq]]);  
             __Ctrl(OUT_BUF, __Info(22+PopMenu3_Value[WAVE_Type]));    
           }
           __Ctrl(OUT_MOD, ANALOG);
           PopMenu3_Value[WAVE_Duty] = 5;   //Duty =50% 
-          Show_PopMenu(Cur_PopItem);      //当输出波形不为方波时，Duty刷新为50% 
+          Show_PopMenu(Cur_PopItem);      //when the output waveform is not a square wave, reset Duty to 50% 
         }
       }
       if(Cur_PopItem==3){
@@ -1575,7 +1575,7 @@ void Update_Proc(void)
   }  
 }  
 /*******************************************************************************
-显示菜单窗口 
+show the menu window 
 *******************************************************************************/
 void PMenu_Pop(u8 item,u8 current,u8* str1, u8 str_num, u8* str2)
 {
@@ -1609,7 +1609,7 @@ void PMenu_Pop(u8 item,u8 current,u8* str1, u8 str_num, u8* str2)
   PopCnt = POP_TIME;        
 }
 /*******************************************************************************
-文件菜单窗口 
+file menu window 
 *******************************************************************************/
 void FMenu_Pop(u8 item,u8 current,u8* str1)
 {
@@ -1642,7 +1642,7 @@ void FMenu_Pop(u8 item,u8 current,u8* str1)
 }
 
 /*******************************************************************************
-菜单隐藏标志 
+menu hidden flag 
 *******************************************************************************/
 void Menu_Hide(void)
 {
@@ -1661,7 +1661,7 @@ void Menu_Hide(void)
   } 
 }
 /*******************************************************************************
- Update_Label: 游标位置显示
+ Update_Label: show the cursor positions
 *******************************************************************************/
 void Update_Label(void)
 {
@@ -1670,7 +1670,7 @@ void Update_Label(void)
   if(!(Label_Flag & UPD))return;
   Windows_Pop=0;
   Label_Flag &=~ UPD;
-  x=0;y=19;   //左栏擦除
+  x=0;y=19;   //erase the left column
   for(i=0;i<7;i++){
     SetPosi(x++, y);
     for(j=0; j<204; j++)SetPixel(DAR);//
@@ -1727,7 +1727,7 @@ void Update_Label(void)
     Sx=12*8; 
     Update[V2F] &=~ UPD ;
   }
-    //NORM没触发时，底端测量值不更新
+    //NORM without a trigger: the bottom measurements are not updated
   if((PopMenu1_Value[TRI_Sync] == NORM)&&(Trigger_k < 0));  
   else{
     Print_dM_Info(INV, 0, 12*6+5 , TITLE_L);
@@ -1737,7 +1737,7 @@ void Update_Label(void)
 }
 
 /*******************************************************************************
-运行、暂停状态更新 
+run/pause state update 
 *******************************************************************************/
 void Update_Status(void)
 {
@@ -1746,27 +1746,27 @@ void Update_Status(void)
   Sy=TITLE_H+2;
   
   if(Status==STOP){
-    Draw_Circle_D(RED, Title_Posi_X[6]-3, TITLE_H+2, 11, 2, 5*6-1);//前景边框
+    Draw_Circle_D(RED, Title_Posi_X[6]-3, TITLE_H+2, 11, 2, 5*6-1);//foreground border
     SetColor(DAR,RED);
     PrintStr6x8(INV,(u8*)&Mode[5] );
   }
   else{
-    Draw_Circle_D(GRN, Title_Posi_X[6]-3, TITLE_H+2, 11, 2, 5*6-1);//前景边框
+    Draw_Circle_D(GRN, Title_Posi_X[6]-3, TITLE_H+2, 11, 2, 5*6-1);//foreground border
     index=PopMenu1_Base[TRIGGER];
     SetColor(DAR,GRN);
     PrintStr6x8(INV,(u8*)&Mode[PopMenu1_Value[index]] );//"AUTO"
   }
 }
 /*******************************************************************************
-更新缓冲区窗口位置 
+update the buffer window position 
 *******************************************************************************/
 void Update_Windows(void)
 {
   u16  x0,x,y,i,j,Width;
   Depth =  DEPTH[PopMenu1_Value[WIN_Depth]];
   Width =(215*300)/Depth;
-  if(menu.menu_index[menu.current]==6 && Cur_PopItem==2){  //Depth选项
-    if(KeyIn == K_RIGHT || KeyIn == K_LEFT){  //选项有变动时改变预触发位置
+  if(menu.menu_index[menu.current]==6 && Cur_PopItem==2){  //Depth option
+    if(KeyIn == K_RIGHT || KeyIn == K_LEFT){  //change the pre-trigger position when an option changes
       switch(PopMenu1_Value[WIN_T0]){
       case 0:
         PopMenu1_Value[WIN_Posi]= 0;
@@ -1777,7 +1777,7 @@ void Update_Windows(void)
         x0=10+(Depth/2-125)*247/Depth;
         break;
       case 2:
-        PopMenu1_Value[WIN_Posi]= Depth-300-5; //-5 超出采样深度
+        PopMenu1_Value[WIN_Posi]= Depth-300-5; //-5 beyond the sample depth
         x0=10+(Depth-300-5)*250/Depth;
         break;
       }
@@ -1802,34 +1802,34 @@ void Update_Windows(void)
   else if( PopMenu1_Value[WIN_T0]==2){
     if(menu.menu_index[menu.current]==6 && Cur_PopItem==4){
       if(KeyIn == K_RIGHT || KeyIn == K_LEFT)
-        PopMenu1_Value[WIN_Posi]= Depth-300-5;//-5 超出采样深度
+        PopMenu1_Value[WIN_Posi]= Depth-300-5;//-5 beyond the sample depth
       x0=10+(Depth-300-5)*250/Depth;
     }
     else x0=10+(PopMenu1_Value[WIN_Posi])*250/Depth;
   }
-  if(Windows_Flag & UPD){  //刷新窗口
+  if(Windows_Flag & UPD){  //refresh the window
     Windows_Flag&=~UPD;
     x=10;
     y=15;
-    for(i=0;i<250;i++){    //缓冲区条
+    for(i=0;i<250;i++){    //buffer bar
       SetPosi(x++, y);
       SetPixel(DAR);
       for(j=0; j<2; j++)SetPixel(RED);
       SetPixel(DAR);     
     }
-    x = x0;               //当前窗口在缓冲区位置
+    x = x0;               //position of the current window in the buffer
     y=15;   
     for(i=0;i<Width;i++){
       SetPosi(x++, y);
       for(j=0; j<4; j++)SetPixel(GRN);
     }
   }
-  else if(Windows_Flag == 0){    //清除小窗口
+  else if(Windows_Flag == 0){    //clear the small window
     Clr_WavePosi(DAR);
   }
 }
 /*******************************************************************************
-测量
+measure
 *******************************************************************************/
 void MeasureStr(u8 Source, u8 Item)
 {
@@ -1846,13 +1846,13 @@ void MeasureStr(u8 Source, u8 Item)
   }else Dpth = DEPTH[PopMenu1_Value[WIN_Depth]];
   
   switch (Item){
-  case 0: // Freq  存为误差
+  case 0: // Freq  stored as error
     if(Source == CH1)FTmp=EdgeA*25*1000/2;
     else             FTmp=EdgeB*25*1000/2;
     if(PopMenu1_Value[TIM_Base]<9)FTmp= FTmp*1000000;
     else if(PopMenu1_Value[TIM_Base]<18)FTmp= FTmp*1000;
     FTmp=FTmp/Ts[PopMenu1_Value[TIM_Base]]/Dpth;
-    if(PopMenu1_Value[TIM_Base]<2) Temp=2*FTmp; //交错工作模式 Depth/2 所以*2
+    if(PopMenu1_Value[TIM_Base]<2) Temp=2*FTmp; //interleaved work mode: Depth/2, so *2
     else Temp=FTmp;
     Value2Str(NumStr, Temp, (u8*)FSTR, 3, UNSIGN); break;
   case 1: // Duty
@@ -1940,7 +1940,7 @@ void MeasureStr(u8 Source, u8 Item)
   }  
 }
 /*******************************************************************************
-电池电量更新
+battery level update
 *******************************************************************************/
 void Battery_update(void)
 {
@@ -1951,16 +1951,16 @@ void Battery_update(void)
   DispStr6x8(Title_Posi_X[0], TITLE_H+2, INV+SYMB, str);
 }
 /*******************************************************************************
-电池电量显示
+battery level display
 *******************************************************************************/
 void Battery_Show(void)
 {
   SetColor(DAR, GRN);  
   Draw_Circle_D(Foreground, Title_Posi_X[0]-3, TITLE_H+2, 11, 2, 4*6-2);
-  DispStr6x8(Title_Posi_X[0], TITLE_H+2, INV+SYMB, ";*@");           //电池半满
+  DispStr6x8(Title_Posi_X[0], TITLE_H+2, INV+SYMB, ";*@");           //battery half full
 }
 /*******************************************************************************
-  显示保存参数提示弹出窗
+  show the save parameters tip popup window
 *******************************************************************************/
 void Param_Pop(u8* str)
 {
@@ -1977,7 +1977,7 @@ void Param_Pop(u8* str)
   Pop_STR(Px,Py,INV, " No "); 
 }
 /*******************************************************************************
- T1-T2的差值
+ Difference of T1-T2
 *******************************************************************************/
 void Print_dT_Info(u8 Wink)
 {
@@ -1994,7 +1994,7 @@ void Print_dT_Info(u8 Wink)
   DispStr6x8(270, TITLE_L, Wink, NumStr);
 }
 /*******************************************************************************
- V1-V2的差值
+ Difference of V1-V2
 *******************************************************************************/
 void Print_dV_Info(u8 Wink)
 {
@@ -2013,7 +2013,7 @@ void Print_dV_Info(u8 Wink)
   DispStr6x8(4*6, TITLE_L, Wink, NumStr);
 }
 /*******************************************************************************
-底栏显示测量值
+show the measurements in the bottom bar
 *******************************************************************************/
 void Print_dM_Info(u8 Wink , u8  Num, u16 Posi_x, u16 Posi_y)
 {
@@ -2031,7 +2031,7 @@ void Print_dM_Info(u8 Wink , u8  Num, u16 Posi_x, u16 Posi_y)
   DispStr6x8(Posi_x+5*6, Posi_y, Wink, NumStr);
 }
 /*******************************************************************************
-文件存储提示
+file save prompt
 *******************************************************************************/
 void DispFileInfo(u8 Info)
 { 
@@ -2042,7 +2042,7 @@ void DispFileInfo(u8 Info)
   DispStr(252, TITLE_L-1, PRN, "             ");
 }
 /*******************************************************************************
-画项目栏单边圆角框
+draw the item bar frame with rounded corners on one side
 *******************************************************************************/
 void Draw_Circle_S(u16 Col, u16 Posi_x, u16 Posi_y, u16 High, u16 Width)
 {
@@ -2064,7 +2064,7 @@ void Draw_Circle_S(u16 Col, u16 Posi_x, u16 Posi_y, u16 High, u16 Width)
   }
 }
 /*******************************************************************************
-画项目栏双边圆角框
+draw the item bar frame with rounded corners on both sides
 *******************************************************************************/
 void Draw_Circle_D(u16 Col, u16 Posi_x, u16 Posi_y, u16 High, u16 Width, u16 Distance)
 {
@@ -2096,7 +2096,7 @@ void Draw_Circle_D(u16 Col, u16 Posi_x, u16 Posi_y, u16 High, u16 Width, u16 Dis
   }
 }
 /*******************************************************************************
-画项矩形
+draw the item rectangle
 *******************************************************************************/
 void Draw_Rectangle(u16 Col, u16 Posi_x, u16 Posi_y, u16 High, u16 width)
 {
@@ -2110,7 +2110,7 @@ void Draw_Rectangle(u16 Col, u16 Posi_x, u16 Posi_y, u16 High, u16 width)
   }
 }
 /*******************************************************************************
-画空矩形
+draw an empty rectangle
 *******************************************************************************/
 void Draw_RECT(u16 Col, u16 Posi_x, u16 Posi_y, u16 High, u16 width, u8 R )
 {
@@ -2138,7 +2138,7 @@ void Draw_RECT(u16 Col, u16 Posi_x, u16 Posi_y, u16 High, u16 width, u8 R )
 }
 
 /*******************************************************************************
-擦除右栏
+erase the right column
 *******************************************************************************/
 void Clear_Label_R(u16 Col)
 {
@@ -2151,7 +2151,7 @@ void Clear_Label_R(u16 Col)
     }
 }
 /*******************************************************************************
-擦除左栏
+erase the left column
 *******************************************************************************/
 void Clear_Label_L(u16 Col)
 {
@@ -2163,7 +2163,7 @@ void Clear_Label_L(u16 Col)
     } 
   }
 /*******************************************************************************
-波形输出表
+waveform output table
 *******************************************************************************/
 u32 WaveOut_Date(u16 type)
 {
@@ -2179,28 +2179,28 @@ u32 WaveOut_Date(u16 type)
   }
 }
 /*******************************************************************************
-Update_Proc_All  全部刷新
+Update_Proc_All  refresh all
 *******************************************************************************/
 void Update_Proc_All(void)
 {
   s16 i,k,l,index;
 
-  //------------------------------第一页菜单------------------------------------//
+  //------------------------------Page 1 menu------------------------------------//
   for(i=0;i<ABOUT;i++){
     index=PopMenu1_Base[i];
     switch (i){
     case CH1:  
-      StateA = PopMenu1_Value[CH1_Enable]? GND : ACT ;  //Ch1接地或激活状态 
+      StateA = PopMenu1_Value[CH1_Enable]? GND : ACT ;  //Ch1 grounded or active state 
       GainA  = PopMenu1_Value[CH1_Vol]%5;               
-      KindA  = PopMenu1_Value[CH1_Vol]/5;               //Ch1选择低压或高压量程
-      CouplA = ((PopMenu1_Value[CH1_Coupl])? DC : AC);  //AC/DC耦合方式
-      __Ctrl(AiRANGE, KindA+CouplA+StateA);             //Ch1状态刷新
-      ParamTab[P1x2]=2*(PopMenu1_Value[CH1_Posi]);      //Ch1游标位置 
+      KindA  = PopMenu1_Value[CH1_Vol]/5;               //Ch1 select low voltage or high voltage range
+      CouplA = ((PopMenu1_Value[CH1_Coupl])? DC : AC);  //AC/DC coupling mode
+      __Ctrl(AiRANGE, KindA+CouplA+StateA);             //Ch1 state refresh
+      ParamTab[P1x2]=2*(PopMenu1_Value[CH1_Posi]);      //Ch1 cursor position 
       ParamTab[W1F]=PopMenu1_Value[CH1_Enable]? B_HID : L_HID;//Ch1 show_hide 
-      AiPosi(PopMenu1_Value[CH1_Posi]);                 //Ch1硬件对应位置
+      AiPosi(PopMenu1_Value[CH1_Posi]);                 //Ch1 hardware position
       break;
     case CH2:
-      StateB = PopMenu1_Value[CH2_Enable]? GND : ACT ;  //Ch2接地或激活状态  
+      StateB = PopMenu1_Value[CH2_Enable]? GND : ACT ;  //Ch2 grounded or active state  
       GainB  = PopMenu1_Value[CH2_Vol]%5; 
       KindB  = PopMenu1_Value[CH2_Vol]/5;
       CouplB = ((PopMenu1_Value[CH2_Coupl])? DC : AC);
@@ -2214,7 +2214,7 @@ void Update_Proc_All(void)
       ParamTab[P3x2]=2*(PopMenu1_Value[CH3_Posi]);   
       break;
     case TIMEBASE:
-      Set_Base(PopMenu1_Value[TIM_Base]);               // 硬件设置扫描时基档位
+      Set_Base(PopMenu1_Value[TIM_Base]);               // hardware: set the scan time base range
       break;
     case TRIGGER:
       k=(PopMenu1_Value[TRI_Ch])?PopMenu1_Value[TRI_Ch2]:PopMenu1_Value[TRI_Ch1];
@@ -2240,7 +2240,7 @@ void Update_Proc_All(void)
       if(Cur_PopItem==5)Update[V2F]|=UPD;
       if(Cur_PopItem==1)Update[T1F]|=UPD;
       if(Cur_PopItem==2)Update[T2F]|=UPD;
-      if(Cur_PopItem==6)Update[V1F]|=UPD ;                //更新V1-V2  
+      if(Cur_PopItem==6)Update[V1F]|=UPD ;                //update V1-V2  
       break;
     case WINDOWS:
       index++;
@@ -2256,7 +2256,7 @@ void Update_Proc_All(void)
         break;  
       }
       ParamTab[T0F] =PopMenu1_Value[WIN_Enable];
-      if(Status != STOP)ADC_Start();                     //重新开始ADC扫描采样
+      if(Status != STOP)ADC_Start();                     //restart ADC scan sampling
       break;
     case WAVE:
       if(PopMenu3_Value[WAVE_Type]==0){         

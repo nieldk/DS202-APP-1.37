@@ -1,5 +1,5 @@
 /********************* (C) COPYRIGHT 2014 e-Design Co.,Ltd. ********************
- Brief : 通用安全认证模块                                          Author : bure
+ Brief : general security authentication module                                          Author : bure
 *******************************************************************************/
 #ifndef __IDENT_H
 #define __IDENT_H

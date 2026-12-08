@@ -1,5 +1,5 @@
 /********************* (C) COPYRIGHT 2014 e-Design Co.,Ltd. ********************
- Brief   : 底层硬件配置                                          Author : bure
+ Brief   : low level hardware configuration                                          Author : bure
 *******************************************************************************/
 
 #define PRODSTR          "DS202"
@@ -16,14 +16,14 @@
 #define SN_ADDR           0x1FFFF7AC
 
 
-//------------------------------ KEY 相关宏定义 --------------------------------
+//------------------------------ KEY macros --------------------------------
 
 #define PWR_KEY           GPIO_Pin_15 /* GPIO_C */
 #define PWR_KEY_ST()     (!(GPIOC->IDR & PWR_KEY))
 #define RUN_KEY           GPIO_Pin_6  /* GPIO_D */
 #define RUN_KEY_ST()     (!(GPIOD->IDR & RUN_KEY))
 
-//------------------------------ RCC 相关宏定义 --------------------------------
+//------------------------------ RCC macros --------------------------------
 
 #define APB1_PERIPHS      RCC_APB1Periph_TIM2 | RCC_APB1Periph_TIM3  | \
                           RCC_APB1Periph_SPI2 | RCC_APB1Periph_I2C1  | \
@@ -39,7 +39,7 @@
                           RCC_AHBPeriph_ADC12 | RCC_AHBPeriph_ADC34  | \
                           RCC_AHBPeriph_DMA2  | RCC_AHBPeriph_DMA1
 
-//------------------------------ USB 相关宏定义 --------------------------------
+//------------------------------ USB macros --------------------------------
 
 #define USB_DN            GPIO_Pin_11 /*GPIO_A*/
 #define USB_DP            GPIO_Pin_12 /*GPIO_A*/
@@ -47,7 +47,7 @@
 #define MAP_DP            GPIOA, GPIO_PinSource12, GPIO_AF_14
 #define USB_IRQ           USB_LP_CAN1_RX0_IRQn
 
-//---------------------------- LCD 显示相关宏定义 ------------------------------
+//---------------------------- LCD display macros ------------------------------
 
 #define LCD_nRD           GPIO_Pin_10 /*GPIO_C*/
 #define LCD_nWR           GPIO_Pin_11 /*GPIO_C*/
@@ -58,16 +58,16 @@
 #define LCD_PORT_IN()     GPIOE->MODER = 0x00000000
 #define LCD_PORT_OUT()    GPIOE->MODER = 0x55555555
 
-//u8* WorkArea = ; // CCM 显示缓冲区
+//u8* WorkArea = ; // CCM display buffer
 
-//------------------------------ I2C 相关宏定义 --------------------------------
+//------------------------------ I2C macros --------------------------------
 
 #define I2C_SCL           GPIO_Pin_8 /*GPIO_B*/
 #define I2C_SDA           GPIO_Pin_9 /*GPIO_B*/
 #define MAP_SCL           GPIOB, GPIO_PinSource8, GPIO_AF_4
 #define MAP_SDA           GPIOB, GPIO_PinSource9, GPIO_AF_4
 
-//------------------------------ SPI 相关宏定义 --------------------------------
+//------------------------------ SPI macros --------------------------------
 #define SPIx              SPI2
 #define SPI_RST           GPIO_Pin_13 /*GPIO_D*/
 #define SPI_CS            GPIO_Pin_10 /*GPIO_D*/
@@ -78,13 +78,13 @@
 #define MAP_MISO          GPIOB, GPIO_PinSource14, GPIO_AF_5
 #define MAP_MOSI          GPIOB, GPIO_PinSource15, GPIO_AF_5
 
-//------------------------------ UART 相关宏定义 -------------------------------
+//------------------------------ UART macros -------------------------------
 #define OUT_TX            GPIO_Pin_9  /*GPIO_A*/
 #define OUT_RX            GPIO_Pin_10 /*GPIO_A*/
 #define MAP_TX            GPIOA, GPIO_PinSource9,  GPIO_AF_6
 #define MAP_RX            GPIOA, GPIO_PinSource10, GPIO_AF_6
                             
-//-------------------------- 背光及蜂鸣器相关宏定义 ----------------------------
+//-------------------------- Backlight and buzzer macros ----------------------------
 
 #define TIM_BL            TIM8
 #define OUT_BL            GPIO_Pin_8 /*GPIO_C*/
@@ -95,13 +95,13 @@
 #define MAP_BZ            GPIOC, GPIO_PinSource9, GPIO_AF_2
 #define BUZZER(Val)       TIM_BZ->CCR4 = Val/2
 
-//--------------------------- 触摸板控制相关宏定义 -----------------------------
+//--------------------------- Touch pad control macros -----------------------------
 
 #define HC640_ID          (0x4E) 
 #define INT_TP            GPIO_Pin_8  /*GPIO_D*/
 #define RST_TP            GPIO_Pin_9  /*GPIO_D*/
 
-//---------------------------- 电源控制相关宏定义 ------------------------------
+//---------------------------- Power control macros ------------------------------
 
 #define PM_IRQ            GPIO_Pin_0  /*GPIO_C*/
 #define PM_ID            (0x68)
@@ -151,20 +151,20 @@
 #define PWR_ADEN          0x82
   #define ADC_EN          0xCE
 
-// 12 bits 小端模式存放
+// 12 bits stored little endian
 #define V_USB             0x5A
 #define I_USB             0x5C
 #define _TEMP             0x5E
 #define V_BAT             0x78
 #define V_APS             0x7E
-// 13 bits 小端模式存放
+// 13 bits stored little endian
 #define I_CHG             0x7A
 #define I_BAT             0x7C
-// 32 bits 小端模式存放
+// 32 bits stored little endian
 #define Q_CHG             0xB0
 #define Q_CNT             0xB4
 
-//-------------------------- 信号通道控制相关宏定义 ----------------------------
+//-------------------------- Signal channel control macros ----------------------------
 
 #define TIM_PA           TIM15
 #define OUT_PA           GPIO_Pin_10 /*GPIO_F*/
@@ -219,24 +219,24 @@
 #define CH_C_IN          GPIO_Pin_6  /*GPIO_C*/
 #define CH_D_IN          GPIO_Pin_7  /*GPIO_C*/
 
-//------------------------------  采样定时宏定义 -------------------------------
+//------------------------------  Sample timing macros -------------------------------
 
 #define TIM_AD           TIM1
 #define TIM_AD_CCR       TIM_AD->CCR3
 
-//------------------------------  采样传输宏定义 -------------------------------
+//------------------------------  Sample transfer macros -------------------------------
 
 #define DMA_CH_A         DMA1_Channel1
 #define DMA_CH_B         DMA2_Channel5
 
-//------------------------------  信号输出宏定义 -------------------------------
+//------------------------------  Signal output macros -------------------------------
 
 #define TIM_PO           TIM2
 #define TIM_DA           TIM7
 #define OUT_ANALG        DAC->DHR12R1
 #define OUT_DMA          DMA2_Channel4
 
-//------------------------------  相关宏定义 --------------------------------
+//------------------------------  Related macros --------------------------------
 
 
 

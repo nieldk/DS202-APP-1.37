@@ -1,5 +1,5 @@
 /********************* (C) COPYRIGHT 2014 e-Design Co.,Ltd. ********************
- Brief   : 底层硬件配置                                            Author : bure
+ Brief   : low level hardware configuration                                            Author : bure
 *******************************************************************************/
 #ifndef __DRIVE_H
 #define __DRIVE_H
@@ -22,7 +22,7 @@ extern u8   StdBy_Key;
 #define WAIT_TIMES      100000
 
 //=====+========+========+========+========+========+========+========+========+
-//Item:|产品型号|硬件版本| MCU型号| LCD型号| LCD型号|FPGA型号| DFU版本| OEM版本|
+//Item:|product model|hardware version| MCU model| LCD model| LCD model|FPGA model| DFU version| OEM version|
 //-----+--------+--------+--------+--------+--------+--------+--------+--------+
 // RET:|   u8*  |   u8*  |   u8*  |   u8*  |   u8*  |   u8*  |   u8*  |   u8*  |
 //-----+--------+--------+--------+--------+--------+--------+--------+--------+
@@ -31,18 +31,18 @@ extern u8   StdBy_Key;
 
 
 //----------------------------- key code define ------------------------------//
-//#define K_PWR           0x01     /* 电源开关键 */
-//#define K_RUN           0x02     /*运行/暂停键 */
+//#define K_PWR           0x01     /* power key */
+//#define K_RUN           0x02     /* run/pause key */
 #define K_OK            0x04     /* Bit2           */
-#define K_UP            0x08     /* Bit3           U键*/
-#define K_DOWN          0x10     /* Bit4           D键*/
-#define K_LEFT          0x20     /* Bit5           L键*/
-#define K_RIGHT         0x40     /* Bit6           R键*/
-#define K_ACT           0x80     /* Bit7           A键*/
-#define PWR_HOLD        0x0100   /*POWER长按*/
-#define RUN_HOLD        0x0200   /*RUN长按*/
-#define DOUBLE_K        0x0400   /*双击*/
-#define HOLD_K          0x0800   /*长按*/
+#define K_UP            0x08     /* Bit3           U key*/
+#define K_DOWN          0x10     /* Bit4           D key*/
+#define K_LEFT          0x20     /* Bit5           L key*/
+#define K_RIGHT         0x40     /* Bit6           R key*/
+#define K_ACT           0x80     /* Bit7           A key*/
+#define PWR_HOLD        0x0100   /*POWER long press*/
+#define RUN_HOLD        0x0200   /*RUN long press*/
+#define DOUBLE_K        0x0400   /*double click*/
+#define HOLD_K          0x0800   /*long press*/
 //----------------------------------------------------------------------------//
 void USB_MSD_Config(void);
 void Drive(u8 Device, u32 Value);

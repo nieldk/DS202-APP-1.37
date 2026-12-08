@@ -19,61 +19,61 @@ Version   : DS202 Ver 1.0                                          Author : bure
 
 /*******************************************************************************
 V 1.29
-  1.修改通道图标为“A”，“B”,增加10x14字体 
-  2.增加了X10选项，V1-V2插着和测量值自动转换 
-  3.格式规整 
-  4.Save_Kpg保存参数个数增加到20，Save_Kpg()，校准时，Param重置
-  5.X_Window 水平窗口
-  6.增加svg保存文件 ，当存储深度为8K是，修复保存完后Pop打开问题 
-  7.File保存文件时，全部累加Save_One_Param() 
-  8.优化Auto_Fit的自动触发线设置；
-  9.程序优化选择速度和大小兼顾优化
-  10.优化选择Mid模式
-  11.修改开机显示版本信息;
-  12.增加__Disp_OEM，并判断OEM显示相应图标;
-  13.优化选择High-balance模式
-  14.优化CSV格式文件，0x00改0x20（空格）
-  15.增加Show_Item_One();
-  16.DAT文件保存Vol，Coupl，Probe,TRI_Mode,LOAD_DAT时回复保存时环境
-  17.DAT文件ok
-  18.BUF,CSV文件增加X10
-  19.优化Auto_Fit
+  1.Change the channel icons to "A" and "B", add the 10x14 font 
+  2.Add X10 option; V1-V2 and measured values convert automatically when the probe is plugged in 
+  3.Tidy up the format 
+  4.Save_Kpg parameter count increased to 20, Save_Kpg(); Param is reset on calibration
+  5.X_Window horizontal window
+  6.Add svg file saving; fix the Pop opening after saving when the storage depth is 8K 
+  7.File saving: accumulate all parameters in Save_One_Param() 
+  8.Optimize the automatic trigger line setting of Auto_Fit;
+  9.Optimize the build for both speed and size
+  10.Optimize the Mid mode selection
+  11.Change the version info shown at power on;
+  12.Add __Disp_OEM, and show the matching icon depending on the OEM;
+  13.Optimize the High-balance mode selection
+  14.Optimize the CSV file format, change 0x00 to 0x20 (space)
+  15.Add Show_Item_One();
+  16.DAT file saves Vol, Coupl, Probe, TRI_Mode; LOAD_DAT restores the saved environment
+  17.DAT file ok
+  18.Add X10 to the BUF and CSV files
+  19.Optimize Auto_Fit
 
   1.29Beta0326
-  改用模拟I2C
-  待机恢复背光bug
-  1.电源键短按和长按
-  2.待机触摸不唤起(StdBy_Flag)
-  3.电源短按待机(StdBy_Key)  
+  use the simulated I2C instead
+  fix the backlight bug after standby
+  1.Power key short press and long press
+  2.Touch does not wake from standby (StdBy_Flag)
+  3.Short power press enters standby (StdBy_Key)  
 
   APP V1.30
-  保留DFU_OEM界面进入APP，只更新版本号信息
-  Beep不响是时钟信号为低（关闭输出）
+  keep the DFU_OEM screen when entering the APP, only update the version info
+  Beep does not sound when the clock signal is low (output off)
 
   APP V1.32
-  OUT_BZ引脚一直至高，耗电情况  
-  DFU3.50之前的版本，OUT_BZ引脚重新定义属性SPI_Config()
-  在隐藏菜单时，能呼出关机界面
-  Option.h中选择APP1，或APP2
-  File.c中增加APP2保存参数设置，不与APP1同用
-  文件名重改
+  OUT_BZ pin held high all the time, power consumption  
+  For versions before DFU 3.50, redefine the OUT_BZ pin attribute in SPI_Config()
+  with the menu hidden, the power off screen can be called up
+  Select APP1 or APP2 in Option.h
+  Add APP2 saved parameter settings in File.c, not shared with APP1
+  rename the file
   APP V1.33
-  修改Channel C的A-B反向问题
+  fix the reversed A-B problem of Channel C
 
 APP V1.34:
-  1.完善时基5us以下波形显示精度：KS[];
-  2.优化ADC；
-  3.完善Page3中的Product子选项的滑动问题；
-  4.增加Pop子窗口自动关闭时间：POP_TIME
+  1.Improve the waveform display precision below 5us time base: KS[];
+  2.Optimize ADC;
+  3.Fix sliding in the Product sub-item of Page3;
+  4.Add the Pop sub-window auto close time: POP_TIME
 APP V1.35:
-  1.增加File窗口快捷方式开关
+  1.Add a File window shortcut switch
 APP V1.36:
-  1.SCAN 模式  
-  2.修改8K末端数据抖动
+  1.SCAN mode  
+  2.Fix jitter of the 8K end data
  
 APP V1.37: 
-  1.修复1ms以后，存储深度为存满就读取数据导致波形抖动问题
-  2.增加SmplCnt判断采满1/2之后再读取
+  1.Fix waveform jitter after 1ms, where the read happened as soon as the storage depth was full
+  2.Add SmplCnt check: read only after half of the buffer is filled
 
 *******************************************************************************/
 
@@ -81,8 +81,8 @@ typedef void (*pFunc)(void);
 void MSD_Disk_Config(void);
 void Set_Licence(u16 x, u16 y);
 
-//===============================APP版本号======================================
-u8  APP_VERSION[] = "V1.37";   //不得超过12个字符
+//===============================APP version======================================
+u8  APP_VERSION[] = "V1.37";   //must not exceed 12 characters
 
 u8  Key_Flag    = 0; 
 u8  CalPop_Flag = 1, ResPop_Flag = 1; 
@@ -91,18 +91,18 @@ u16 FileInfo,     Label_Cnt;
 
 void main(void)
 {
-  //===============================系统初始化===================================
+  //===============================System initialization===================================
   __Ctrl(SYS_CFG, RCC_DEV | TIM_DEV | GPIO_OPA | ADC_DAC  );
   SPI_Config();
 #if   defined (APP1)  
-  NVIC_SetVectorTable(NVIC_VectTab_FLASH, 0x8000);      //第一分区APP
+  NVIC_SetVectorTable(NVIC_VectTab_FLASH, 0x8000);      //first partition APP
 #elif defined (APP2)  
-  NVIC_SetVectorTable(NVIC_VectTab_FLASH, 0x20000);     //第二分区APP
+  NVIC_SetVectorTable(NVIC_VectTab_FLASH, 0x20000);     //second partition APP
 #endif  
   SysTick_Config(SystemCoreClock/1000);                 //SysTick = 1mS
-  __Ctrl(B_LIGHT, 50);                                  //打开 LCD 背光照明 50%
-  Ctrl(PM_CTRL, CHG_ACT);                               //充电模式 LED长亮
-  __Ctrl(BUZZVOL, 50);                                  //设定蜂鸣器音量(0~100%) 
+  __Ctrl(B_LIGHT, 50);                                  //turn on the LCD backlight at 50%
+  Ctrl(PM_CTRL, CHG_ACT);                               //charge mode, LED steady on
+  __Ctrl(BUZZVOL, 50);                                  //set the buzzer volume (0~100%) 
   Beep(200);                                            //200mS                                     
   USB_MSD_Config();
   Init_Fat_Value();
@@ -113,7 +113,7 @@ void main(void)
   __Ctrl(SMPLNUM, DEPTH[PopMenu1_Value[WIN_Depth]]);
   __Ctrl(SMPL_ST, ENABLE);
   
-  //=============================显示开机提示信息页面===========================  
+  //=============================Show the power-on message page===========================  
   SetColor(BLK, WHT);
   DispStr(0,      90, PRN, "                                        ");
   DispStr(0,      70, PRN, "                                        ");
@@ -133,10 +133,10 @@ void main(void)
   memset(VRAM_PTR+TR1_pBUF, ~0,    900); 
   memcpy(VRAM_PTR+TAB_PTR,  PARAM,  90);  
   TPIRQ_Config();
-  Gesture_Enable();                            //触摸屏手势使能
-  CTP_Upgrade();                               //触摸屏固件升级程序
+  Gesture_Enable();                            //touch screen gesture enable
+  CTP_Upgrade();                               //touch screen firmware upgrade program
   
-  //=============================第一次写固件自动校准===========================   
+  //=============================Automatic calibration on the first firmware write===========================   
   Read_CalFlag();
   if(Cal_Flag == 1){  
     Cal_Flag = 0;
@@ -145,71 +145,71 @@ void main(void)
     DispStr(8, 70, PRN, "                                        ");
     DispStr(8, 90, PRN, "      Run the calibration program...    ");
     DispStr(8, 70, PRN, "        Please wait a few seconds       ");
-    Zero_Align();                              //垂直位移零点校正 
-    Restore_OrigVal();                         //重置参数
-    Save_Param();                              //保存参数
+    Zero_Align();                              //vertical offset zero point correction 
+    Restore_OrigVal();                         //reset parameters
+    Save_Param();                              //save parameters
     Save_Kpg();
   }
-  //=============================主界面显示=====================================   
-  Read_Kpg();                                   //读取校准参数
-  Load_Param();                                 //从U盘读取保存参数
-  ClrScrn(DAR);                                 //背景清屏
-  menu.menu_flag = 1;                           //menu主菜单
-  menu.mflag  |= UPD;                           //menu选项
-  menu.iflag  |= UPD;                           //menu子菜单
-  Label_Flag  |= UPD;                           //游标
-  Show_Title();                                 //显示
-  Show_Menu();                                  //主菜单和选项   
-  Update_Proc_All();                            //操作刷新
-  Update_Label();                               //游标显示
+  //=============================Main screen display=====================================   
+  Read_Kpg();                                   //read the calibration parameters
+  Load_Param();                                 //read the saved parameters from the USB disk
+  ClrScrn(DAR);                                 //background clear screen
+  menu.menu_flag = 1;                           //menu main menu
+  menu.mflag  |= UPD;                           //menu options
+  menu.iflag  |= UPD;                           //menu sub menu
+  Label_Flag  |= UPD;                           //cursor
+  Show_Title();                                 //display
+  Show_Menu();                                  //main menu and options   
+  Update_Proc_All();                            //operation refresh
+  Update_Label();                               //cursor display
   Battery_Show();              
-  MenuCnt = 5000;                               //Menu主菜单第一次待机时间
-  PD_Cnt      = PopMenu3_Value[SYS_Standy]*Unit;   //屏幕待机时间
-  AutoPwr_Cnt = PopMenu3_Value[SYS_PowerOff]*Unit; //自动关机时间
+  MenuCnt = 5000;                               //Menu main menu first standby time
+  PD_Cnt      = PopMenu3_Value[SYS_Standy]*Unit;   //screen standby time
+  AutoPwr_Cnt = PopMenu3_Value[SYS_PowerOff]*Unit; //auto power off time
   
-  //========================检查 Licence 正确则关闭DEMO窗=======================   
+  //========================If the licence is valid, close the DEMO window=======================   
   if(__Info(LIC_OK) == 1){  
     PopType &= ~DEMO_POP;  
     ClosePop();
   }
   else Demo_Pop();
   
-  //===================================主循环程序===============================
+  //===================================Main loop===============================
   while(1){
-    //=================读ADC数据=====================   
+    //=================Read ADC data=====================   
     SetColor(BLK, WHT);
     //Word2Hex(NumStr,  ADC1_2->CDR ); 
     //Word2Hex(NumStr,  ADC3_4->CDR ); 
-    //====================待机=======================
+    //====================Standby=======================
     if(((PopMenu3_Value[SYS_Standy]!=0) && (PD_Cnt == 0))){
-      __Ctrl(B_LIGHT,0);                   //关闭背光 
-      Ctrl(PM_CTRL, FLASH1HZ);             //LED闪烁
+      __Ctrl(B_LIGHT,0);                   //turn off the backlight 
+      Ctrl(PM_CTRL, FLASH1HZ);             //LED blink
       StdBy_Flag = 1;
     }
-    //==================自动关机=====================
+    //==================Auto power off=====================
     if((PopMenu3_Value[SYS_PowerOff] != 0) && (AutoPwr_Cnt == 0)){
       Beep(500);
-      __Ctrl(DELAYmS, 500);                //关机前蜂鸣器响0.5s提示 
-      Ctrl(PM_CTRL, CHG_ACT);              //充电模式 LED长亮 
+      __Ctrl(DELAYmS, 500);                //buzzer sounds 0.5s before power off as a prompt 
+      Ctrl(PM_CTRL, CHG_ACT);              //charge mode, LED steady on 
       Ctrl(PM_CTRL, PWR_OFF);              //power off
     }
     
     if(menu.menu_flag == 1)Show_Menu();
     if((PopType & DEMO_POP)&&!(PopType&(DAILOG_POP|PWR_POP|LIST_POP|FILE_POP)))
-      MovePop();                           //未解锁是显示Demo窗口    
-    if(About_Flag == 0){                   //显示About时，不刷新波形窗口
+      MovePop();                           //when not unlocked, show the Demo window    
+    if(About_Flag == 0){                   //do not refresh the waveform window while About is shown
       Process();
       __DrawWindow(VRAM_PTR);
     }
-    Keys_Detect();                         //按键扫描
+    Keys_Detect();                         //key scan
     
-    //===========隐藏菜单时，只有物理按键有效和触摸“S”键有效===========
+    //===========With the menu hidden, only the physical keys and the touch "S" key work===========
     if((menu.menu_flag == 1)||(KeyIn == K_OK)||(KeyIn == K_RUN)||(KeyIn == K_PWR)
        ||(KeyIn == PWR_HOLD)||(KeyIn == RUN_HOLD)||(KeyIn == DOUBLE_K))
       Key_Flag = 1;
     else Key_Flag = 0;
     
-    if(About_Flag == 1){                   //显示About时，只有“M”键和截图有效
+    if(About_Flag == 1){                   //while About is shown, only the "M" key and the screenshot are valid
       Key_Flag = 0;
       if((KeyIn == K_ACT)||(KeyIn == RUN_HOLD))
         Key_Flag = 1;
@@ -221,29 +221,29 @@ void main(void)
       else
         Key_Flag = 0;
     }
-    //=================================按键处理=================================     
+    //=================================Key handling=================================     
     
     if(KeyIn && Key_Flag){       
       
-      //==========有按键恢复待机和自动关机时间===============
+      //==========A key press restores the standby and auto power off time===============
       if(((PopMenu3_Value[SYS_Standy] != 0) &&(PD_Cnt == 0)) || (StdBy_Key == 1)){
         __Ctrl(B_LIGHT, PopMenu3_Value[SYS_BKLight]*10);
-        Ctrl(PM_CTRL, CHG_ACT);          //充电模式 LED长亮 
+        Ctrl(PM_CTRL, CHG_ACT);          //charge mode, LED steady on 
         StdBy_Flag  = 0;
         StdBy_Key   = 0;
         KeyIn = 0;
       }
-      PD_Cnt      = PopMenu3_Value[SYS_Standy]*Unit;   //待机时间 
-      AutoPwr_Cnt = PopMenu3_Value[SYS_PowerOff]*Unit; //自动关机时间
+      PD_Cnt      = PopMenu3_Value[SYS_Standy]*Unit;   //standby time 
+      AutoPwr_Cnt = PopMenu3_Value[SYS_PowerOff]*Unit; //auto power off time
       
-      //=======================按键操作=====================
+      //=======================Key operation=====================
       switch (KeyIn){
-        //-------------机械按键---------------- 
+        //-------------mechanical keys---------------- 
       case PWR_HOLD:
         Power_Pop("   Power Option  ", 75, 80, 56, 24*6);
         break;  
         
-      case RUN_HOLD:                       //长按RUN键，截图快捷按键
+      case RUN_HOLD:                       //long press of the RUN key, screenshot shortcut
         Beep(50); 
         __Ctrl(DELAYmS, 100);
         Beep(50); 
@@ -251,30 +251,30 @@ void main(void)
         DispFileInfo(FileInfo);
         
         SetColor(DAR, ORN);
-        Print_dT_Info(INV);                //显示T1-T2
+        Print_dT_Info(INV);                //show T1-T2
         Update[T1F] &=~ UPD ;
         break;
         
-      case K_PWR:                          //电源键
-        if(PopType & PWR_POP){             //在关机窗口下，按电源键关闭窗口
+      case K_PWR:                          //power key
+        if(PopType & PWR_POP){             //in the power off window, the power key closes the window
           PopType &= ~PWR_POP;
           ClosePop();
         }else{
-          __Ctrl(B_LIGHT,0);               //关闭背光 
-          Ctrl(PM_CTRL, FLASH1HZ);         //LED闪烁 
+          __Ctrl(B_LIGHT,0);               //turn off the backlight 
+          Ctrl(PM_CTRL, FLASH1HZ);         //LED blink 
           PD_Cnt = 0;
           StdBy_Key = 1;
           StdBy_Flag = 1;
         }
         break;
         
-      case K_RUN:                         //RUN键
-        if((PopType & PWR_POP)){          //在关机窗口下
+      case K_RUN:                         //RUN key
+        if((PopType & PWR_POP)){          //in the power off window
           __Ctrl(B_LIGHT, 0);
           Save_One_Param(Option, SAVE_Bmp) ;
           Ctrl(PM_CTRL, PWR_OFF);         //power off
         }
-        else{                             //做暂停、运行
+        else{                             //do pause and run
           if(Status == STOP) {
             Status &= ~STOP;
             if(PopMenu1_Value[TRI_Sync] == SNGL)ADC_Start();
@@ -293,8 +293,8 @@ void main(void)
         }
         break; 
         
-        //-------------触摸模块----------------  
-      case HOLD_K:                        //长按
+        //-------------touch module----------------  
+      case HOLD_K:                        //long press
         if(PopMenu3_Value[SYS_LongPress]==0){
           if(PopType & (FILE_POP)){ 
             ClosePop(); 
@@ -307,16 +307,16 @@ void main(void)
             Menu_Temp[1] = menu.menu_index[menu.current];
             
             ClosePop();   
-            PopCnt = POP_TIME;                  //设定 Pop 自动关闭定时 5000mS
+            PopCnt = POP_TIME;                  //set the Pop auto close timer to 5000mS
             menu.current = Option;
             menu.menu_index[menu.current] = 0;
             Cur_PopItem = 1;
-            Show_PopMenu(Cur_PopItem);      //弹出子菜单_Pop
+            Show_PopMenu(Cur_PopItem);      //open the sub menu Pop
             List_Pop();
           }
         }
         break;
-      case DOUBLE_K:                      //双击
+      case DOUBLE_K:                      //double click
         if(!PopMenu1_Value[TRI_Fit]){
           Auto_Fit();
           menu.iflag |= UPD;
@@ -324,12 +324,12 @@ void main(void)
         break;
         
       case K_OK:
-        if((PopType & PWR_POP)){          //关机窗口
+        if((PopType & PWR_POP)){          //power off window
           __Ctrl(B_LIGHT, 0);
           Save_Param();
           Ctrl(PM_CTRL, PWR_OFF);         //power off  
         }
-        else if((PopType & FILE_POP)&&(menu.current == Option)  //文件子菜单窗口
+        else if((PopType & FILE_POP)&&(menu.current == Option)  //file sub menu window
                 &&(menu.menu_index[menu.current] == 0)){
                   FileInfo = 1;
                   if(Cur_PopItem == SAVE_PAM) {
@@ -366,7 +366,7 @@ void main(void)
                   }
                   else if(Cur_PopItem == SAVE_SVG) {
                     FileInfo = Save_Svg(PopMenu3_Value[SAVE_Svg]);
-                    menu.current = Option;              //弹出File窗口
+                    menu.current = Option;              //open the File window
                     menu.menu_index[menu.current] = 0;
                     Show_PopMenu(Cur_PopItem);
                     List_Pop();
@@ -380,7 +380,7 @@ void main(void)
                 }
         
         else if((menu.current == Option) && (menu.menu_index[menu.current] == 3)
-                && (PopType & (LIST_POP |DAILOG_POP))){   //CAL校准选项
+                && (PopType & (LIST_POP |DAILOG_POP))){   //CAL calibration options
                   if(Cur_PopItem == CAL_ZERO) {
                     if(CalPop_Flag == 1){
                       Dialog_Pop("Auto Calibration?");
@@ -389,16 +389,16 @@ void main(void)
                       break;
                     }
                     if(CalPop_Flag == 0){
-                      if(PopType & DAILOG_POP){          //DAILOG_POP对话框选择
+                      if(PopType & DAILOG_POP){          //DAILOG_POP dialog selection
                         Save_Kpg(); 
                         ClosePop();
                         CalPop_Flag = 1;
                       }
-                      else if(PopType & LIST_POP){       //MENU_POP对话框选择
+                      else if(PopType & LIST_POP){       //MENU_POP dialog selection
                         if(Cur_PopItem == CAL_ZERO) {
                           ClosePop();
                           Tips_Pop("Waiting for Calibration ...");
-                          __DrawWindow(VRAM_PTR);        //刷新界面
+                          __DrawWindow(VRAM_PTR);        //refresh the interface
                           Zero_Align();
                           Update_Proc_All();
                           ClosePop();
@@ -421,17 +421,17 @@ void main(void)
                         menu.menu_index[Oscillo] = 0;
                         Save_Param();
                         ClosePop();
-                        menu.mflag |= UPD;               //menu选项
-                        Show_Menu();                     //主菜单和选项 
+                        menu.mflag |= UPD;               //menu options
+                        Show_Menu();                     //main menu and options 
                         ResPop_Flag = 1;
                       }
                       else if(PopType & LIST_POP){
                         Restore_OrigVal();
                         menu.current = Option;
                         menu.menu_index[Option] = 3;
-                        Show_Title();                   //显示
-                        Show_Menu();                    //主菜单和选项   
-                        Update_Proc_All();              //操作刷新
+                        Show_Title();                   //display
+                        Show_Menu();                    //main menu and options   
+                        Update_Proc_All();              //operation refresh
                         ClosePop();
                         Dialog_CalPop(" Restored,Save Setting?", 90, 50, 32, 26*6);
                         PopCnt = POP_TIME;                
@@ -441,14 +441,14 @@ void main(void)
                   break;
                 }
         else if(!(PopType & LIST_POP)){ 
-          if(menu.menu_flag){                          //隐藏菜单窗口
+          if(menu.menu_flag){                          //hidden menu window
             MenuCnt = 0;
             menu.menu_flag = 0;
             ParamTab[M_WX] = 300;
-            Clear_Label_R(DAR);                        //擦除右栏
+            Clear_Label_R(DAR);                        //erase the right column
           }
-          else{                                        //弹出菜单窗口
-            if(__Info(LIC_OK) == 1);                   //切换窗口时demo复位
+          else{                                        //open the popup menu window
+            if(__Info(LIC_OK) == 1);                   //reset the demo when switching windows
             else if((ParamTab[PXx1]+ParamTab[PWx1]) >= (WIDTH_MINI+1))Demo_Pop();
             ParamTab[M_WX] = WIDTH_MINI;
             menu.menu_flag = 1;
@@ -459,44 +459,44 @@ void main(void)
         break;
         
       case K_ACT:
-        if(PopType & PWR_POP){           //在关机窗口下，按电源键关闭窗口
+        if(PopType & PWR_POP){           //in the power off window, the power key closes the window
           PopType &= ~PWR_POP;
           ClosePop();
         }
         
         else if(!(PopType & (LIST_POP|DAILOG_POP|FILE_POP))){ 
-          //无子窗口时，打开子窗口
-          PopCnt = POP_TIME;                 // 设定 Pop 自动关闭定时 5000mS
-          Cur_PopItem = 1;               // 子窗口默认选项为第一选项
-          Show_PopMenu(Cur_PopItem);     //弹出子菜单_Pop
-          if(PopType & FILE_POP){        //如果弹出文件管理子窗口，记录当前页和当前选项
+          //open the sub-window when there is none
+          PopCnt = POP_TIME;                 // set the Pop auto close timer to 5000mS
+          Cur_PopItem = 1;               // the sub-window default option is the first option
+          Show_PopMenu(Cur_PopItem);     //open the sub menu Pop
+          if(PopType & FILE_POP){        //if the file manager sub-window is popped up, record the current page and option
             Menu_Temp[0] = menu.current;
             Menu_Temp[1] = menu.menu_index[menu.current];
           }
           if((menu.menu_index[menu.current] != 5)||(menu.current == 0))
-            List_Pop();                  //电池电压和about不弹出窗口
+            List_Pop();                  //battery voltage and about do not pop up a window
         }
         
         else if(PopType & (LIST_POP|DAILOG_POP|FILE_POP)){ 
-          //有子窗口时，关闭子窗口          
-          if(PopType & FILE_POP){        //文件管理子窗口,恢复打开时的当前页和选项
+          //close the sub-window if there is one          
+          if(PopType & FILE_POP){        //file manager sub-window, restore the current page and option from when it was opened
             menu.current = Menu_Temp[0];
             menu.menu_index[menu.current] = Menu_Temp[1];
           } 
           ClosePop();
           CalPop_Flag  = 1;             //Auto_Cal?
           ResPop_Flag  = 1;             //Restore?
-          Windows_Flag = 0;             //关闭windows
+          Windows_Flag = 0;             //close windows
           Update_Windows();       
         }
         break;
         
       case K_UP:
-        if((PopType & LIST_POP)|| (Windows_Pop == 1)){   //子菜单Pop选择
+        if((PopType & LIST_POP)|| (Windows_Pop == 1)){   //sub menu Pop selection
           if((menu.current == Option) && (menu.menu_index[menu.current] == 1) 
              && (PopMenu3_Value[WAVE_Type] > 0)){
                if(Cur_PopItem <= 1)           //menu_key_chose
-                 Cur_PopItem = Cur_Limit-1 ;  //模拟输出时，DUTY不循环
+                 Cur_PopItem = Cur_Limit-1 ;  //for analog output, DUTY does not cycle
                else Cur_PopItem--;            
              }else{
                if(Cur_PopItem <= 1)           //menu_key_chose
@@ -509,7 +509,7 @@ void main(void)
       CalPop_Flag = 1;
           ResPop_Flag = 1;
         }
-        else if(PopType & FILE_POP){         //文件管理Pop时按键选择
+        else if(PopType & FILE_POP){         //key selection while the file manager Pop is open
           menu.current = Option;
           menu.menu_index[menu.current] = 0;
           if(Cur_PopItem <= 1)               //menu_key_chose
@@ -519,7 +519,7 @@ void main(void)
           menu.mflag &= ~UPD;
           menu.iflag &= ~UPD;
         }
-        else if(!(PopType & (DAILOG_POP | PWR_POP))){     //主菜单选择
+        else if(!(PopType & (DAILOG_POP | PWR_POP))){     //main menu selection
           if(menu.menu_index[menu.current] <= 0)          //menu_key_chose
             menu.menu_index[menu.current] = Menu_Limit[menu.current]-1;
           else 
@@ -549,7 +549,7 @@ void main(void)
           CalPop_Flag = 1;
           ResPop_Flag = 1;
         }
-        else if(PopType & FILE_POP){                      //文件管理Pop时按键
+        else if(PopType & FILE_POP){                      //keys while the file manager Pop is open
           menu.current = Option;
           menu.menu_index[menu.current] = 0;
           if(Cur_PopItem >= Cur_Limit  )                  //menu_key_chose
@@ -571,7 +571,7 @@ void main(void)
         
       case K_LEFT:
         
-        if(PopType & FILE_POP) {                          //文件管理Pop时按键
+        if(PopType & FILE_POP) {                          //keys while the file manager Pop is open
           PMenu_Proc(dec, Cur_PopItem, 0);
           menu.mflag &= ~UPD;
           menu.iflag &= ~UPD;
@@ -588,7 +588,7 @@ void main(void)
         
       case K_RIGHT:
         
-        if(PopType & FILE_POP) {                      //文件管理Pop时按键
+        if(PopType & FILE_POP) {                      //keys while the file manager Pop is open
           PMenu_Proc(add, Cur_PopItem, 0);
           menu.mflag &= ~UPD;
           menu.iflag &= ~UPD;
@@ -605,7 +605,7 @@ void main(void)
         
       }//----switch end-----
       if((KeyIn == DOUBLE_K)){ 
-        if(!PopMenu1_Value[TRI_Fit])Beep(50);        //开Auto_Fit时，双击响声
+        if(!PopMenu1_Value[TRI_Fit])Beep(50);        //with Auto_Fit on, sound on double click
       }
       else Beep(50);
       
@@ -613,7 +613,7 @@ void main(void)
       Update_Label();
     }//---Key_In end------
     
-    if(About_Flag == 0){                             //测量数据定时刷新
+    if(About_Flag == 0){                             //refresh the measurement data periodically
       if((Label_Cnt == 50)){
         Label_Cnt = 0;
         Label_Flag |= UPD;

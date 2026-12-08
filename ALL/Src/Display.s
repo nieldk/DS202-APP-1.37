@@ -8,8 +8,8 @@
     IMPORT    __SetPosi
     IMPORT    __SendPixels
 
-BACKGROUND    = 0x0000         ;// 背景底色
-GRID_COLOR    = 0x7BEF         ;// 背景网格线的颜色
+BACKGROUND    = 0x0000         ;// background color
+GRID_COLOR    = 0x7BEF         ;// color of the background grid lines
 WR            = 0x800          ;// Gpio Pin 11
 P_HID         = 0x01
 L_HID         = 0x02
@@ -29,9 +29,9 @@ CH_C          = P_TAB+2*2      ;// Wave Track#3 Flag
 CCHA          = P_TAB+2*18     ;// Wave Track#1 Color
 CCHB          = P_TAB+2*19     ;// Wave Track#2 Color
 CCHC          = P_TAB+2*20     ;// Wave Track#3 Color
-M_X0          = P_TAB+2*30     ;// 波形显示窗的起始位置 X0
-M_Y0          = P_TAB+2*31     ;// 波形显示窗的起始位置 Y0
-M_WX          = P_TAB+2*32     ;// 波形显示窗的水平宽度 WX
+M_X0          = P_TAB+2*30     ;// start position X0 of the waveform display window
+M_Y0          = P_TAB+2*31     ;// start position Y0 of the waveform display window
+M_WX          = P_TAB+2*32     ;// horizontal width of the waveform display window WX
 POPF          = P_TAB+2*33     ;// Pop Flag
 PXx1          = P_TAB+2*34     ;// Pop X Position
 PWx1          = P_TAB+2*35     ;// Pop Width
@@ -52,7 +52,7 @@ PHx2          = P_TAB+2*37     ;// Pop Hight *2
     EXPORT  Align11
 
 ;//=============================================================================
-;//                  View 窗口波形显示相关汇编语言子程序
+;//                  Assembly subroutines for the View window waveform display
 ;//=============================================================================
 ;// void __DrawWindow(u32 VRAM_Addr)
 ;//=============================================================================
@@ -61,34 +61,34 @@ PHx2          = P_TAB+2*37     ;// Pop Hight *2
     NOP.W
 __DrawWindow
     PUSH    {R4-R12,LR}
-    NOP.W                      ;// R0: VRAM 起始指针
-    LDRH    R1,  [R0, #M_WX]   ;// 弹出窗口的水平开始位置
-    MOV     R2,  #0            ;// 列计数初始值
-    LDRH    R11, [R0, #PXx1]   ;// 弹出窗口的水平开始位置
-    LDRH    R12, [R0, #PWx1]   ;// 弹出窗口的水平宽度
-    ADD     R12, R11, R12      ;// 弹出窗口的水平结束位置
-    ADD     R10,  R0,  #P_BUF  ;// 出窗口缓冲区指针初始值
+    NOP.W                      ;// R0: VRAM start pointer
+    LDRH    R1,  [R0, #M_WX]   ;// horizontal start position of the popup window
+    MOV     R2,  #0            ;// initial column count
+    LDRH    R11, [R0, #PXx1]   ;// horizontal start position of the popup window
+    LDRH    R12, [R0, #PWx1]   ;// horizontal width of the popup window
+    ADD     R12, R11, R12      ;// horizontal end position of the popup window
+    ADD     R10,  R0,  #P_BUF  ;// initial value of the popup window buffer pointer
 
-;//----------- 画背景 ----------//
+;//----------- draw background ----------//
 Draw_Loop
     CMP     R2,  #0
     ITT     EQ
-    BLEQ    Buld_0             ;// 建立外沿列缓冲区的背景数据 
+    BLEQ    Buld_0             ;// build the background data of the outer edge column buffer 
     BEQ     Draw_Wave
     ADDS    R3,  R1, #2        ;// WIDTH+2
     CMP     R2,  R3
     ITT     EQ
-    BLEQ    Buld_0             ;// 建立外沿列缓冲区的背景数据
+    BLEQ    Buld_0             ;// build the background data of the outer edge column buffer
     BEQ     Draw_Wave
 
     CMP     R2,  #1
     ITT     EQ
-    BLEQ    Buld_1             ;// 建立边线列缓冲区的背景数据
+    BLEQ    Buld_1             ;// build the background data of the edge line column buffer
     BEQ     Draw_Wave
     ADDS    R3,  R1, #1        ;// WIDTH+1
     CMP     R2,  R3
     ITT     EQ
-    BLEQ    Buld_1             ;// 建立边线列缓冲区的背景数据
+    BLEQ    Buld_1             ;// build the background data of the edge line column buffer
     BEQ     Draw_Wave
 
     SUBS    R3,  R2, #1
@@ -97,7 +97,7 @@ Draw_Loop
     MULS    R5,  R5, R6
     SUBS    R5,  R3, R5
     ITT     EQ
-    BLEQ    Buld_4             ;// 建立格线列缓冲区的背景数据
+    BLEQ    Buld_4             ;// build the background data of the grid line column buffer
     BEQ     Draw_Wave
 
     MOVS    R6,  #5
@@ -105,110 +105,110 @@ Draw_Loop
     MULS    R5,  R5, R6
     SUBS    R5,  R3, R5
     ITT     EQ
-    BLEQ    Buld_3             ;// 建立格点列缓冲区的背景数据
+    BLEQ    Buld_3             ;// build the background data of the grid point column buffer
     BEQ     Draw_Wave
-    BL      Buld_2             ;// 建立格内列缓冲区的背景数据
+    BL      Buld_2             ;// build the background data of the in-grid column buffer
 
-;//--------- 画波形曲线 --------//
+;//--------- draw waveform curve --------//
 Draw_Wave
-    CMP     R2,  #3            ;// 从3~299
+    CMP     R2,  #3            ;// from 3 to 299
     BCC     Horizontal
     CMP     R2,  R1            ;// WIDTH
     BCS     Horizontal
 
-    LDRH    R3,  [R0, #CH_A]   ;// 取 CH_A 波形曲线的消隐标志
+    LDRH    R3,  [R0, #CH_A]   ;// get the blanking flag of the CH_A waveform curve
     TST     R3,  #W_HID
     ITTT    EQ
-    MOVEQ   R3,  #CCHA         ;// R3 = CH_A 波形曲线颜色表偏移
+    MOVEQ   R3,  #CCHA         ;// R3 = CH_A waveform curve color table offset
     ADDEQ   R4,  R0, #A_BUF
     BLEQ    Draw_Analog
 
-    LDRH    R3,  [R0, #CH_B]   ;// 取 CH_B 波形曲线的消隐标志
+    LDRH    R3,  [R0, #CH_B]   ;// get the blanking flag of the CH_B waveform curve
     TST     R3,  #W_HID
     ITTT    EQ
-    MOVEQ   R3,  #CCHB         ;// R3 = CH_B 波形曲线颜色表偏移
+    MOVEQ   R3,  #CCHB         ;// R3 = CH_B waveform curve color table offset
     ADDEQ   R4,  R0, #B_BUF
     BLEQ    Draw_Analog
 
-    LDRH    R3,  [R0, #CH_C]   ;// 取 CH_C 波形曲线的消隐标志
+    LDRH    R3,  [R0, #CH_C]   ;// get the blanking flag of the CH_C waveform curve
     TST     R3,  #W_HID
     ITTT    EQ
-    MOVEQ   R3,  #CCHC         ;// R3 = CH_C 波形曲线颜色表偏移
+    MOVEQ   R3,  #CCHC         ;// R3 = CH_C waveform curve color table offset
     ADDEQ   R4,  R0, #C_BUF
     BLEQ    Draw_Analog
 
-;//------- 画水平方向游标 ------//
+;//------- draw horizontal cursors ------//
 Horizontal
     CMP     R2,  #0
     ITT     EQ
-    BLEQ    Cursor_0           ;// 外沿列画游标端点
+    BLEQ    Cursor_0           ;// draw the cursor end points in the outer edge column
     BEQ     Vertical
     ADDS    R3,  R1, #2        ;// WIDTH+2
     CMP     R2,  R3             
     ITT     EQ
-    BLEQ    Cursor_0           ;// 外沿列画游标端点
+    BLEQ    Cursor_0           ;// draw the cursor end points in the outer edge column
     BEQ     Vertical
 
     CMP     R2,  #1
     ITT     EQ
-    BLEQ    Cursor_1           ;// 边线列画游标端点
+    BLEQ    Cursor_1           ;// draw the cursor end points on the edge line column
     BEQ     Vertical
     ADDS    R3,  R1, #1        ;// WIDTH+1
     CMP     R2,  R3             
     ITT     EQ
-    BLEQ    Cursor_1           ;// 边线列画游标端点
+    BLEQ    Cursor_1           ;// draw the cursor end points on the edge line column
     BEQ     Vertical
 
     CMP     R2,  #2
     ITT     EQ
-    BLEQ    Cursor_2           ;// 内沿列画游标端点
+    BLEQ    Cursor_2           ;// draw the cursor end points in the inner edge column
     BEQ     Vertical
     CMP     R2,  R1            ;// WIDTH 
     IT      EQ
-    BLEQ    Cursor_2           ;// 内沿列画游标端点
+    BLEQ    Cursor_2           ;// draw the cursor end points in the inner edge column
     BEQ     Vertical
-    BL      Cursor_3           ;// 其余列画游标线
+    BL      Cursor_3           ;// draw cursor lines in the remaining columns
 
-;//------- 画垂直方向游标 ------//
+;//------- draw vertical cursors ------//
 Vertical
     BL      Cursor_4
 
-;//--------- 画弹出窗口 --------//
+;//--------- draw popup window --------//
 
-    LDRH    R3,  [R0, #POPF]   ;// 取弹出窗口的消隐标志
+    LDRH    R3,  [R0, #POPF]   ;// get the blanking flag of the popup window
     TST     R3,  #P_HID
     BNE     Send
-    CMP     R2,  R11           ;// 判断弹出窗口列处理开始
+    CMP     R2,  R11           ;// check: popup window column processing starts
     BLT     Send
-    CMP     R2,  R12           ;// 判断弹出窗口列处理结束
+    CMP     R2,  R12           ;// check: popup window column processing ends
     IT      LT
-    BLLT    Draw_Pop           ;// 列计数在弹出窗口内
+    BLLT    Draw_Pop           ;// column count is inside the popup window
 
-;//--------- 显示列数据 --------//
+;//--------- show column data --------//
 Send
-    BL      Send_LCD           ;// 从缓冲区传送一列数据到 LCD
+    BL      Send_LCD           ;// transfer one column of data from the buffer to the LCD
     ADDS    R3,  R1, #2        ;// WIDTH+2
     CMP     R2,  R3             
     ITT     NE
     ADDNE   R2,  R2, #1
-    BNE     Draw_Loop          ;// 处理下1列显示数据
+    BNE     Draw_Loop          ;// process the next column of display data
 
     POP     {R4-R12,PC}
 ;//=============================================================================
-; Draw_Analog(R2:Col, R3:ColorNum, R4:pDat)   画模拟波形曲线  Used: R3-R7
+; Draw_Analog(R2:Col, R3:ColorNum, R4:pDat)   draw an analog waveform curve  Used: R3-R7
 ;//=============================================================================
     NOP.W
     NOP.W
     NOP
 Draw_Analog
     ADD     R4,  R4, R2
-    LDRB    R5,  [R4]          ;// 取当前列波形数据数据 n1
-    LDRB    R4,  [R4, #-1]     ;// 取上一列波形数据数据 n0
+    LDRB    R5,  [R4]          ;// get the waveform data of the current column n1
+    LDRB    R4,  [R4, #-1]     ;// get the waveform data of the previous column n0
 Analog0
-    CMP     R4,  #199          ;// 上端截尾 R4 >= 200
+    CMP     R4,  #199          ;// top end truncation R4 >= 200
     IT      HI
     BXHI    LR
-    CMP     R4,  #0            ;// 下端截尾 R4 = 0
+    CMP     R4,  #0            ;// bottom end truncation R4 = 0
     IT      EQ
     BXEQ    LR
 
@@ -216,211 +216,211 @@ Analog0
     ITTEE   CS                 ;// R5 = | n1 - n0 |
     MOVCS   R6,  R4
     SUBCS   R5,  R5, R4
-    MOVCC   R6,  R5            ;// n1, n0 中最小的送 R6
+    MOVCC   R6,  R5            ;// the smaller of n1 and n0 goes to R6
     SUBCC   R5,  R4, R5
 
-    CMP     R6,  #198          ;// 起点超上界则消隐 R6 > 198
+    CMP     R6,  #198          ;// blank the start point if it exceeds the upper bound R6 > 198
     IT      HI
     BXHI    LR
     ADDS    R4,  R5, R6
-    CMP     R4,  #198          ;// 终点超上界则限幅 R6 > 198
+    CMP     R4,  #198          ;// limit the end point if it exceeds the upper bound R6 > 198
     IT      HI
     RSBHI   R5,  R6, #198
     BGT     Analog2
 
-    CMP     R4,  #1            ;// 终点超下界则消隐 R4 <= 1
+    CMP     R4,  #1            ;// blank the end point if it exceeds the lower bound R4 <= 1
     IT      LS
     BXLS    LR
-    CMP     R6,  #2            ;// 起点超下界则限幅 R6 <= 2
+    CMP     R6,  #2            ;// limit the start point if it exceeds the lower bound R6 <= 2
     ITTT    LS
     MOVLS   R6,  #2
     SUBLS   R5,  R4, #2
     BLS     Analog2
 
-    CMP     R5,  #0            ;// 水平线加粗
+    CMP     R5,  #0            ;// thicken the horizontal line
     ITT     EQ
     SUBEQ   R6,  R6, #1
     ADDEQ   R5,  R5, #2
 
 Analog2
-    CMP     R5,  #20           ;// 选择颜色
+    CMP     R5,  #20           ;// select the color
     IT      GE
-    ADDGE   R3,  R3, #18       ;// 选择低亮度颜色组
+    ADDGE   R3,  R3, #18       ;// select the low brightness color group
     LDRH    R3,  [R0, R3]
 
     LSL     R6,  R6, #1
-    ADD     R6,  R0, R6        ;// 确定显示位置
+    ADD     R6,  R0, R6        ;// determine the display position
 Align00    
 Analog3
-    STRH    R3,  [R6], #2      ;// 画波形点
+    STRH    R3,  [R6], #2      ;// draw the waveform point
     SUBS    R5,  R5, #1
     BCS     Analog3
     BX      LR
 ;//=============================================================================
-; Cursor_4(R1:pTab, R2:Col)// 外沿列画游标端点  Used: R3-R8
+; Cursor_4(R1:pTab, R2:Col)// draw the cursor end points in the outer edge column  Used: R3-R8
 ;//=============================================================================
     NOP.W
 Cursor_4
-    MOVS    R3,  #P_TAB+6*2    ;// 6~8项为垂直方向游标
+    MOVS    R3,  #P_TAB+6*2    ;// items 6~8 are vertical cursors
 Cursor40
     MOV     R4,  R0
-    LDRH    R5,  [R0, R3]      ;// 取该游标变量的消隐标志
+    LDRH    R5,  [R0, R3]      ;// get the blanking flag of this cursor variable
     TST     R5,  #D_HID
-    BNE     Cursor49           ;// 是游标消隐转
+    BNE     Cursor49           ;// jump if the cursor is blanked
 Cursor41
     ADDS    R3,  R3, #9*2
-    LDRH    R5,  [R0, R3]      ;// 取该游标变量的显示位置
+    LDRH    R5,  [R0, R3]      ;// get the display position of this cursor variable
     ADDS    R3,  R3, #9*2
-    LDRH    R6,  [R0, R3]      ;// 取该游标变量的显示颜色
-    SUBS    R3,  R3, #18*2     ;// 恢复变量表指针
+    LDRH    R6,  [R0, R3]      ;// get the display color of this cursor variable
+    SUBS    R3,  R3, #18*2     ;// restore the variable table pointer
 
     SUBS    R8,  R5, #2
-    CMP     R2,  R8            ;// 画左外沿行游标端点
+    CMP     R2,  R8            ;// draw the cursor end point on the left outer edge row
     BNE     Cursor42
-    STRH    R6,  [R4]          ;// 画左下外沿
+    STRH    R6,  [R4]          ;// draw the bottom left outer edge
     ADDS    R4,  R4, #404
-    STRH    R6,  [R4]          ;// 画左上外沿
+    STRH    R6,  [R4]          ;// draw the top left outer edge
     B       Cursor49
 Cursor42
     ADDS    R8,  R8, #1
-    CMP     R2,  R8            ;// 画左边线行游标端点
+    CMP     R2,  R8            ;// draw the cursor end point on the left edge line row
     BNE     Cursor43
-    STRH    R6,  [R4], #2      ;// 画左下外沿
-    STRH    R6,  [R4]          ;// 画左下边线
+    STRH    R6,  [R4], #2      ;// draw the bottom left outer edge
+    STRH    R6,  [R4]          ;// draw the bottom left edge line
     ADDS    R4,  R4, #400
-    STRH    R6,  [R4], #2      ;// 画左上边线
-    STRH    R6,  [R4]          ;// 画左上外沿
+    STRH    R6,  [R4], #2      ;// draw the top left edge line
+    STRH    R6,  [R4]          ;// draw the top left outer edge
     B       Cursor49
 Cursor43
     ADDS    R8,  R8, #1
-    CMP     R2,  R8            ;// 画游标端点, 画游标线
+    CMP     R2,  R8            ;// draw cursor end points, draw cursor lines
     BNE     Cursor45
-    STRH    R6,  [R4], #2      ;// 画下外沿线
-    STRH    R6,  [R4], #2      ;// 画下边线更
-    STRH    R6,  [R4]          ;// 画下内沿线
+    STRH    R6,  [R4], #2      ;// draw the bottom outer edge line
+    STRH    R6,  [R4], #2      ;// draw the bottom edge line
+    STRH    R6,  [R4]          ;// draw the bottom inner edge line
     ADDS    R4,  R4, #396
-    STRH    R6,  [R4], #2      ;// 画上内沿线
-    STRH    R6,  [R4], #2      ;// 画上边线
-    STRH    R6,  [R4]          ;// 画上外沿线
+    STRH    R6,  [R4], #2      ;// draw the top inner edge line
+    STRH    R6,  [R4], #2      ;// draw the top edge line
+    STRH    R6,  [R4]          ;// draw the top outer edge line
 
-    LDRH    R5,  [R0, R3]      ;// 取该游标变量的消隐标志
+    LDRH    R5,  [R0, R3]      ;// get the blanking flag of this cursor variable
     TST     R5,  #2
-    BNE     Cursor45           ;// 是游标线消隐则转
+    BNE     Cursor45           ;// jump if the cursor line is blanked
     MOVS    R4,  R0
     ADDS    R7,  R4, #400
 Align01    
 Cursor44
-    STRH    R6,  [R4], #8      ;// 画游标线
+    STRH    R6,  [R4], #8      ;// draw cursor lines
     CMP     R7,  R4
     BCS     Cursor44
     B       Cursor49
 Cursor45
     ADDS    R8,  R8, #1
-    CMP     R2,  R8            ;// 画右边线行游标端点
+    CMP     R2,  R8            ;// draw the cursor end point on the right edge line row
     BNE     Cursor46
-    STRH    R6,  [R4], #2      ;// 画右下外沿
-    STRH    R6,  [R4]          ;// 画右下边线
+    STRH    R6,  [R4], #2      ;// draw the bottom right outer edge
+    STRH    R6,  [R4]          ;// draw the bottom right edge line
     ADDS    R4,  R4, #400
-    STRH    R6,  [R4], #2      ;// 画右上边线
-    STRH    R6,  [R4]          ;// 画右上外沿
+    STRH    R6,  [R4], #2      ;// draw the top right edge line
+    STRH    R6,  [R4]          ;// draw the top right outer edge
     B       Cursor49
 Cursor46
     ADDS    R8,  R8, #1
-    CMP     R2,  R8            ;// 画右外沿行游标端点
+    CMP     R2,  R8            ;// draw the cursor end point on the right outer edge row
     BNE     Cursor49
-    STRH    R6,  [R4]          ;// 画右下外沿
+    STRH    R6,  [R4]          ;// draw the bottom right outer edge
     ADDS    R4,  R4, #404
-    STRH    R6,  [R4]          ;// 画右上外沿
+    STRH    R6,  [R4]          ;// draw the top right outer edge
 Cursor49
     ADDS    R3,  R3, #1*2
     CMP     R3,  #P_TAB+9*2    ;//10
     BNE     Cursor40
     BX      LR
 ;//=============================================================================
-; Cursor_3(R1:pTab, R2:Col)// 画其余列游标线  Used: R3-R6
+; Cursor_3(R1:pTab, R2:Col)// draw cursor lines in the remaining columns  Used: R3-R6
 ;//=============================================================================
     NOP
 Align02    
 Cursor_3
-    MOVS    R3,  #P_TAB+5*2    ;// 0~5项为水平方向游标
+    MOVS    R3,  #P_TAB+5*2    ;// items 0~5 are horizontal cursors
     MOVS    R4,  R0
 Cursor31
-    LDRH    R5,  [R0, R3]      ;// 取该游标变量的消隐标志
+    LDRH    R5,  [R0, R3]      ;// get the blanking flag of this cursor variable
     TST     R5,  #L_HID
-    BNE     Cursor32           ;// 是游标线消隐则转
+    BNE     Cursor32           ;// jump if the cursor line is blanked
     SUBS    R5,  R2, #1
     ANDS    R5,  R5, #3
-    BNE     Cursor32           ;// 是游标线虚线位置则转
+    BNE     Cursor32           ;// jump if it is a dashed position of the cursor line
     ADDS    R3,  R3, #9*2
-    LDRH    R5,  [R0, R3]      ;// 取该游标变量的显示位置
+    LDRH    R5,  [R0, R3]      ;// get the display position of this cursor variable
     ADDS    R4,  R0, R5
     ADDS    R3,  R3, #9*2
-    LDRH    R6,  [R0, R3]      ;// 取该游标变量的显示颜色
-    STRH    R6,  [R4]          ;// 画游标线
-    SUBS    R3,  R3, #18*2     ;// 恢复变量表指针
+    LDRH    R6,  [R0, R3]      ;// get the display color of this cursor variable
+    STRH    R6,  [R4]          ;// draw cursor lines
+    SUBS    R3,  R3, #18*2     ;// restore the variable table pointer
 Cursor32
     SUBS    R3,  R3, #1*2
     CMP     R3,  #P_TAB     
-    BPL     Cursor31           ;// 处理下1个游标端点
+    BPL     Cursor31           ;// process the next cursor end point
     BX      LR
 ;//=============================================================================
-; Cursor_0(R1:pTab, R2:Col)// 画外沿列游标端点  Used: R3-R6
+; Cursor_0(R1:pTab, R2:Col)// draw the cursor end points in the outer edge column  Used: R3-R6
 ;//=============================================================================
     NOP
 Align03
 Cursor_0
-    MOVS    R3,  #P_TAB+5*2    ;// 0~5项为水平方向游标
+    MOVS    R3,  #P_TAB+5*2    ;// items 0~5 are horizontal cursors
     MOVS    R4,  R0
 Cursor01
-    LDRH    R5,  [R0, R3]      ;// 取该游标变量的消隐标志
+    LDRH    R5,  [R0, R3]      ;// get the blanking flag of this cursor variable
     TST     R5,  #1
-    BNE     Cursor02           ;// 是游标端点消隐则转
+    BNE     Cursor02           ;// jump if the cursor end point is blanked
     ADDS    R3,  R3, #9*2
-    LDRH    R5,  [R0, R3]      ;// 取该游标变量的显示位置
+    LDRH    R5,  [R0, R3]      ;// get the display position of this cursor variable
     ADDS    R4,  R0, R5
     ADDS    R3,  R3, #9*2
-    LDRH    R6,  [R0, R3]      ;// 取该游标变量的显示颜色
+    LDRH    R6,  [R0, R3]      ;// get the display color of this cursor variable
     SUB     R4,  R4, #4
     STRH    R6,  [R4], #2
     STRH    R6,  [R4], #2
-    STRH    R6,  [R4], #2      ;// 画外沿列游标端点
+    STRH    R6,  [R4], #2      ;// draw the cursor end points in the outer edge column
     STRH    R6,  [R4], #2
     STRH    R6,  [R4], #2
-    SUBS    R3,  R3, #18*2     ;// 恢复变量表指针
+    SUBS    R3,  R3, #18*2     ;// restore the variable table pointer
 Cursor02
     SUBS    R3,  R3, #1*2
     CMP     R3,  #P_TAB       
-    BPL     Cursor01           ;// 处理下1个游标端点
+    BPL     Cursor01           ;// process the next cursor end point
     BX      LR
 ;//=============================================================================
-; Cursor_1(R1:pTab, R2:Col)// 画边线列游标端点  Used: R3-R6
+; Cursor_1(R1:pTab, R2:Col)// draw the cursor end points in the edge line column  Used: R3-R6
 ;//=============================================================================
     NOP.W
 Align04
 Cursor_1
-    MOVS    R3,  #P_TAB+5*2    ;// 0~5项为水平方向游标
+    MOVS    R3,  #P_TAB+5*2    ;// items 0~5 are horizontal cursors
     MOVS    R4,  R0
 Cursor11
-    LDRH    R5,  [R0, R3]      ;// 取该游标变量的消隐标志
+    LDRH    R5,  [R0, R3]      ;// get the blanking flag of this cursor variable
     TST     R5,  #1
-    BNE     Cursor12           ;// 是游标端点消隐则转
+    BNE     Cursor12           ;// jump if the cursor end point is blanked
     ADDS    R3,  R3, #9*2
-    LDRH    R5,  [R0, R3]      ;// 取该游标变量的显示位置
+    LDRH    R5,  [R0, R3]      ;// get the display position of this cursor variable
     ADDS    R4,  R0, R5
     ADDS    R3,  R3, #9*2
-    LDRH    R6,  [R0, R3]      ;// 取该游标变量的显示颜色
+    LDRH    R6,  [R0, R3]      ;// get the display color of this cursor variable
     SUBS    R4,  R4, #2
     STRH    R6,  [R4], #2
-    STRH    R6,  [R4], #2      ;// 画边线列游标端点
+    STRH    R6,  [R4], #2      ;// draw the cursor end points in the edge line column
     STRH    R6,  [R4], #2
-    SUBS    R3,  R3, #18*2     ;// 恢复变量表指针
+    SUBS    R3,  R3, #18*2     ;// restore the variable table pointer
 Cursor12
     SUBS    R3,  R3, #1*2
     CMP     R3,  #P_TAB     
-    BPL     Cursor11           ;// 处理下1个游标端点
+    BPL     Cursor11           ;// process the next cursor end point
     BX      LR
 ;//=============================================================================
-; Cursor_2(R1:pTab, R2:Col)// 画内沿列游标端点  Used: R3-R6
+; Cursor_2(R1:pTab, R2:Col)// draw the cursor end points in the inner edge column  Used: R3-R6
 ;//=============================================================================
     NOP.W
     NOP.W
@@ -428,44 +428,44 @@ Cursor12
     NOP
 Align05
 Cursor_2
-    MOVS    R3,  #P_TAB+5*2    ;// 0~5项为水平方向游标
+    MOVS    R3,  #P_TAB+5*2    ;// items 0~5 are horizontal cursors
     MOVS    R4,  R0
 Cursor21
-    LDRH    R5,  [R0, R3]      ;// 取该游标变量的消隐标志
+    LDRH    R5,  [R0, R3]      ;// get the blanking flag of this cursor variable
     TST     R5,  #1
-    BNE     Cursor22           ;// 是游标端点消隐则转
+    BNE     Cursor22           ;// jump if the cursor end point is blanked
     ADDS    R3,  R3, #9*2
-    LDRH    R5,  [R0, R3]      ;// 取该游标变量的显示位置
+    LDRH    R5,  [R0, R3]      ;// get the display position of this cursor variable
     ADDS    R4,  R0, R5
     ADDS    R3,  R3, #9*2
-    LDRH    R6,  [R0, R3]      ;// 取该游标变量的显示颜色
-    STRH    R6,  [R4]          ;// 画内沿列游标端点
-    SUBS    R3,  R3, #18*2     ;// 恢复变量表指针
+    LDRH    R6,  [R0, R3]      ;// get the display color of this cursor variable
+    STRH    R6,  [R4]          ;// draw the cursor end points in the inner edge column
+    SUBS    R3,  R3, #18*2     ;// restore the variable table pointer
 Cursor22
     SUBS    R3,  R3, #1*2
     CMP     R3,  #P_TAB   
-    BPL     Cursor21           ;// 处理下1个游标端点
+    BPL     Cursor21           ;// process the next cursor end point
     BX      LR
 ;//=============================================================================
 ;// R0:pDat, R1:pTab, R2:Col, R3:Var, R4:pBuf, R5:Cnt, R6:Tmp,
 ;//=============================================================================
-; void Fill_Base(R3 = u32 Color)// 列缓冲区填底色 RET: R4=R0+2   Used: R3-R5
+; void Fill_Base(R3 = u32 Color)// fill the column buffer with the background color RET: R4=R0+2   Used: R3-R5
 ;//=============================================================================
     NOP
     EXPORT  Fill_Base
 Fill_Base
     MOV.W   R4,  R0
-    MOV.W   R5,  #102          ;// 1+202行/2 共404 Bytes
+    MOV.W   R5,  #102          ;// 1+202 rows/2 = 404 Bytes in total
 Align06    
 Fill_Loop_0
-    STR     R3,  [R4], #4      ;// 传送完成后指针加4
+    STR     R3,  [R4], #4      ;// after the transfer, add 4 to the pointer
     SUBS    R5,  #1
     BNE     Fill_Loop_0
-    ADD     R4,  R0, #2        ;// 指针对齐
-    MOV     R3,  #GRID_COLOR   ;// 预装载网格颜色值
+    ADD     R4,  R0, #2        ;// pointer alignment
+    MOV     R3,  #GRID_COLOR   ;// preloaded grid color value
     BX      LR
 ;//=============================================================================
-; Draw_Pop(R0:pWork) // 画弹出窗口                                  Used: R3-R8
+; Draw_Pop(R0:pWork) // draw the popup window                                  Used: R3-R8
 ;//=============================================================================
     NOP.W
     NOP.W
@@ -473,99 +473,99 @@ Fill_Loop_0
     NOP
 Align07
 Draw_Pop
-    LDRH    R5,  [R0, #PYx2]   ;// 取弹出窗口的垂直开始位置
+    LDRH    R5,  [R0, #PYx2]   ;// get the vertical start position of the popup window
     ADDS    R5,   R0,  R5
-    LDRH    R6,  [R0, #PHx2]   ;// 取弹出窗口的垂直高度
-    ADD     R7,   R0, #PHx2    ;// HYx2+2 是存放颜色表指针 CPTR
+    LDRH    R6,  [R0, #PHx2]   ;// get the vertical height of the popup window
+    ADD     R7,   R0, #PHx2    ;// HYx2+2 holds the color table pointer CPTR
 Pop_Loop
-    LDRH    R4,  [R10], #2     ;// 取 Pop 数据(双字节共4个点)
+    LDRH    R4,  [R10], #2     ;// get Pop data (2 bytes, 4 points in total)
     ANDS    R3,  R4,  #0x0E
-    ITT     NE                 ;// 是0号透明色则跳过
-    LDRHNE  R3,  [R7, R3]      ;// 查表取1~7号色
-    STRHNE  R3,  [R5]          ;// 画第1点
+    ITT     NE                 ;// skip if it is transparent color 0
+    LDRHNE  R3,  [R7, R3]      ;// look up colors 1~7 in the table
+    STRHNE  R3,  [R5]          ;// draw point 1
     ADDS    R5,  R5,  #2
     LSR     R4,  R4,  #4
     ANDS    R3,  R4,  #0x0E
-    ITT     NE                 ;// 是0号透明色则跳过
-    LDRHNE  R3,  [R7, R3]      ;// 查表取1~7号色
-    STRHNE  R3,  [R5]          ;// 画第2点
+    ITT     NE                 ;// skip if it is transparent color 0
+    LDRHNE  R3,  [R7, R3]      ;// look up colors 1~7 in the table
+    STRHNE  R3,  [R5]          ;// draw point 2
     ADDS    R5,  R5,  #2
     LSR     R4,  R4,  #4
     ANDS    R3,  R4,  #0x0E
-    ITT     NE                 ;// 是0号透明色则跳过
-    LDRHNE  R3,  [R7, R3]      ;// 查表取1~7号色
-    STRHNE  R3,  [R5]          ;// 画第3点
+    ITT     NE                 ;// skip if it is transparent color 0
+    LDRHNE  R3,  [R7, R3]      ;// look up colors 1~7 in the table
+    STRHNE  R3,  [R5]          ;// draw point 3
     ADDS    R5,  R5,  #2
     LSR     R4,  R4,  #4
     ANDS    R3,  R4,  #0x0E
-    ITT     NE                 ;// 是0号透明色则跳过
-    LDRHNE  R3,  [R7, R3]      ;// 查表取1~7号色
-    STRHNE  R3,  [R5]          ;// 画第4点
+    ITT     NE                 ;// skip if it is transparent color 0
+    LDRHNE  R3,  [R7, R3]      ;// look up colors 1~7 in the table
+    STRHNE  R3,  [R5]          ;// draw point 4
     ADDS    R5,  R5, #2
     SUBS    R6,  R6, #8
     BNE     Pop_Loop
-    BX      LR                 ;// 该列显示完成
+    BX      LR                 ;// this column is done
     NOP
 ;//=============================================================================
-; void Buld_0(R4 = u16* pCol)   // 建立外沿列缓冲区的背景数据 Used: R3-R5
+; void Buld_0(R4 = u16* pCol)   // build the background data of the outer edge column buffer Used: R3-R5
 ;//=============================================================================
 Buld_0
-    MOV     R3,  #BACKGROUND   ;// 背景颜色
+    MOV     R3,  #BACKGROUND   ;// background color
     B       Fill_Base
 ;//=============================================================================
-; void Buld_2(R4 = u16* pCol)   // 建立格内列缓冲区的背景数据 Used: R3-R6
+; void Buld_2(R4 = u16* pCol)   // build the background data of the in-grid column buffer Used: R3-R6
 ;//=============================================================================
 Buld_2
     MOV     R6,  LR
-    MOV     R3,  #BACKGROUND   ;// 背景颜色
+    MOV     R3,  #BACKGROUND   ;// background color
     BL      Fill_Base
-    STRH    R3,  [R4, #400]    ;// 上边线
-    STRH    R3,  [R4]          ;// 下边线
+    STRH    R3,  [R4, #400]    ;// top edge line
+    STRH    R3,  [R4]          ;// bottom edge line
     BX      R6
 ;//=============================================================================
-; void Buld_4(R4 = u16* pCol)   // 建立格线列缓冲区的背景数据
+; void Buld_4(R4 = u16* pCol)   // build the background data of the grid line column buffer
 ;//=============================================================================
     NOP.W
     NOP
 Buld_4
     MOV     R6,  LR
-    MOV     R3,  #BACKGROUND   ;// 背景颜色
+    MOV     R3,  #BACKGROUND   ;// background color
     BL      Fill_Base
-    MOVS    R5,  #41           ;// 41点  P_TAB
+    MOVS    R5,  #41           ;// 41 points  P_TAB
 Align08    
 Loop7
-    STRH    R3, [R4], #5*2     ;// 每5行画1格点
+    STRH    R3, [R4], #5*2     ;// draw a grid point every 5 rows
     SUBS    R5,  R5,  #1
     BNE     Loop7
     BX      R6
 ;//=============================================================================
-; void Buld_3(R4 = u16* pCol)   // 建立格点列缓冲区的背景数据 Used: R3-R6
+; void Buld_3(R4 = u16* pCol)   // build the background data of the grid point column buffer Used: R3-R6
 ;//=============================================================================
     NOP.W
     NOP.W
     NOP
 Buld_3
     MOV     R6,  LR
-    MOV     R3,  #BACKGROUND   ;// 背景颜色
+    MOV     R3,  #BACKGROUND   ;// background color
     BL      Fill_Base
-    MOVS    R5,  #9            ;// 9格点
+    MOVS    R5,  #9            ;// 9 grid points
 Align09    
 Loop3
-    STRH    R3, [R4], #50      ;// 每25行画1格点
+    STRH    R3, [R4], #50      ;// draw a grid point every 25 rows
     SUBS    R5,  R5,  #1
     BNE     Loop3
     BX      R6
 ;//=============================================================================
-; void Buld_1(R4 = u16* pCol)   // 建立边线列缓冲区的背景数据 Used: R3-R6
+; void Buld_1(R4 = u16* pCol)   // build the background data of the edge line column buffer Used: R3-R6
 ;//=============================================================================
 Buld_1
     MOV     R6,  LR
     MOV.W   R3,  #GRID_COLOR
-    MOVT    R3,  #GRID_COLOR   ;// 为提高传输效率，取32bits格线颜色
+    MOVT    R3,  #GRID_COLOR   ;// to improve transfer efficiency, take the 32 bits grid line color
     BL      Fill_Base          ;// RET: R4=R0+2
-    MOV     R3,  #BACKGROUND   ;// 背景颜色
+    MOV     R3,  #BACKGROUND   ;// background color
     STRH    R3,  [R4, #402]            
-    STRH    R3,  [R4, #-2]     ;// 下边线外留空白
+    STRH    R3,  [R4, #-2]     ;// blank space outside the bottom edge line
     BX      R6
 ;//=============================================================================
 ; void __Mem32Fill(u32* pMem, u32 Data, u32 n)
@@ -581,7 +581,7 @@ __Mem32Fill
     BNE     __Mem32Fill  
     BX      LR         
 ;//=============================================================================
-; void Send_LCD(u16* pBuf, u16 Row) // 送一列缓冲区数据到 LCD     Used: R3-R8
+; void Send_LCD(u16* pBuf, u16 Row) // send one column of buffer data to the LCD     Used: R3-R8
 ;//=============================================================================
     NOP.W
     NOP

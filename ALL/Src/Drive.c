@@ -1,5 +1,5 @@
 /********************* (C) COPYRIGHT 2014 e-Design Co.,Ltd. ********************
-  Brief   : 底层硬件配置  
+  Brief   : low level hardware configuration  
  Version  : DS202 Ver 1.0                                       Author : bure 
 *******************************************************************************/
 #include "TouchPad.h"
@@ -27,22 +27,22 @@ u8   StdBy_Key  = 0;
 extern u8  Menu_Temp[5];
 
 /*******************************************************************************
- Wait_mS: 延时程序。 输入: 延时的毫秒值（在72MHz主频情况下）
+ Wait_mS: delay routine. Input: delay in milliseconds (at a 72MHz core clock)
 *******************************************************************************/
-void Wait_mS(u16 mS) // 输入值为 0~65536 mS
+void Wait_mS(u16 mS) // input value is 0~65536 mS
 {
   WaitCnt = mS;
   while(WaitCnt){};
 }
 /*******************************************************************************
- Ctp_ISP:  Capacitor Touch Pad 中断处理程序 
+ Ctp_ISP:  Capacitor Touch Pad interrupt handler 
 *******************************************************************************/
 void Ctp_ISP(void)
 {
   Read_TP();
 }
 /*******************************************************************************
- SysTick_ISP:  SysTick 定时中断处理程序 
+ SysTick_ISP:  SysTick timer interrupt handler 
 *******************************************************************************/
 void SysTick_ISP(void)
 {
@@ -51,7 +51,7 @@ void SysTick_ISP(void)
   if((++SysCnt%20 )== 0){
     if(Key_Wait_Cnt)    Key_Wait_Cnt--;
     if(Key_Repeat_Cnt)  Key_Repeat_Cnt--;
-    Key_UPD = 1;        //按键扫描标志
+    Key_UPD = 1;        //key scan flag
     if(BeepCnt > 40) BeepCnt-= 40;
     else {      
       __Ctrl(BUZZ_ST, DISABLE);
@@ -64,7 +64,7 @@ void SysTick_ISP(void)
 }
 
 /*******************************************************************************
-TIM6_ISP:  定时中断处理程序  1ms
+TIM6_ISP:  timer interrupt handler  1ms
 *******************************************************************************/
 void TIM6_ISP(void)
 {
@@ -76,18 +76,18 @@ void TIM6_ISP(void)
       PopCnt = 0;
       if(!(PopType & (DAILOG_POP|PWR_POP))){
         if(PopType & FILE_POP){ 
-                              //如果是文件管理子窗口，恢复打开时的当前页和选项
+                              //if it is the file manager sub-window, restore the current page and option from when it was opened
           menu.current = Menu_Temp[0];
           menu.menu_index[menu.current] = Menu_Temp[1];
         }
-        ClosePop();           //DAILOG_POP对话框不自动关闭
+        ClosePop();           //DAILOG_POP dialogs do not close automatically
       }
-      Windows_Flag = 0;      //关闭windows
-      if(Windows_Flag == 0){ //清除小窗口 后期放到定时器处理
+      Windows_Flag = 0;      //close windows
+      if(Windows_Flag == 0){ //clear the small window, later move it to the timer handler
         Clr_WavePosi(DAR);
       }
     }
-    //------------电量检测------------------
+    //------------battery level detection------------------
     if(Cnt_mS == 1000){
       Cnt_mS = 0;
       Vbat = Info(P_VBAT);
@@ -98,11 +98,11 @@ void TIM6_ISP(void)
         if(Ichg < 10) Battery = 6;
         else          Battery = 5;
       } else         Battery = i;
-      //----------------待机---------------- 
+      //----------------standby---------------- 
       if((PopMenu3_Value[SYS_Standy]!=0)&& (PD_Cnt > 0))
-        PD_Cnt--;      //待机记时
+        PD_Cnt--;      //standby timer
       if((PopMenu3_Value[SYS_PowerOff]!=0)&& (AutoPwr_Cnt > 0))
-        AutoPwr_Cnt--; //自动关机记时
+        AutoPwr_Cnt--; //auto power off timer
     }
   }
 }
@@ -118,21 +118,21 @@ void Keys_Detect(void)
     Key_UPD = 0;
     Key_Now = __Info(KEY_IN);
     if(Key_Now &(~Key_Last)){
-      Key_Wait_Cnt   = 50;                            // 重置持续按键 1.0S 计数
-      Key_Repeat_Cnt = 3;                             // 设定 60mS 自动重复周期
+      Key_Wait_Cnt   = 50;                            // reset the 1.0S continuous key press counter
+      Key_Repeat_Cnt = 3;                             // set a 60mS auto repeat period
       if(Key_Now & 0x01)  Tmp_PWR = K_PWR;
       if(Key_Now & 0x02)  Tmp_RUN = K_RUN;
     }
     else{
-      KeyCode = Touch_Motion(); // 触摸板
+      KeyCode = Touch_Motion(); // touch pad
       if(Key_Now & Key_Last){
-        if((Key_Wait_Cnt < 25)&&(Key_Repeat_Cnt == 0)){//持续按键 0.5S 以上
-          if(Key_Now & 0x3C)  Key_Repeat_Cnt = 3;      //设定 60mS 自动重复周期
+        if((Key_Wait_Cnt < 25)&&(Key_Repeat_Cnt == 0)){//key held for more than 0.5S
+          if(Key_Now & 0x3C)  Key_Repeat_Cnt = 3;      //set a 60mS auto repeat period
         }
         if((Key_Wait_Cnt == 0)&&(Key_Repeat_Cnt == 0)){
           if(Key_Now & 0x01){KeyCode = PWR_HOLD,Tmp_PWR = 0;}
           if(Key_Now & 0x02){KeyCode = RUN_HOLD,Tmp_RUN = 0;}
-          if(Key_Now & 0x03) Key_Repeat_Cnt = 25;      //设定 1.0S 自动重复周期
+          if(Key_Now & 0x03) Key_Repeat_Cnt = 25;      //set a 1.0S auto repeat period
         }
       }else {
         if(Tmp_PWR) {KeyCode = Tmp_PWR; Tmp_PWR = 0;}
@@ -145,7 +145,7 @@ void Keys_Detect(void)
   }
 }
 /*******************************************************************************
- DevCtrl:  硬件设备控制
+ DevCtrl:  hardware device control
 *******************************************************************************/
 void AiPosi(u8 Val)
 {
@@ -159,7 +159,7 @@ void Beep(u16 mS)
 {
   TIM_BZ->CCER  |= 1<<12;
   BeepCnt = mS; 
-  __Ctrl(BUZZVOL,PopMenu3_Value[SYS_Volume]*10);     // 设定蜂鸣器音量(0~100%)
+  __Ctrl(BUZZVOL,PopMenu3_Value[SYS_Volume]*10);     // set the buzzer volume (0~100%)
   __Ctrl(BUZZ_ST, ENABLE);
 }
 /*******************************************************************************
@@ -176,7 +176,7 @@ void TIM6_Config(void) {
   TIM_TimeBaseStructure.TIM_CounterMode=TIM_CounterMode_Up;
   TIM_TimeBaseInit(TIM6,&TIM_TimeBaseStructure); 
   TIM_ITConfig(TIM6,TIM_IT_Update,ENABLE);
-  TIM6->DIER &= 0x0FEFF;   //关闭DAC中断
+  TIM6->DIER &= 0x0FEFF;   //disable the DAC interrupt
   
   NVIC_InitStructure.NVIC_IRQChannel=TIM6_DAC_IRQn;
   NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority = 2;
@@ -202,7 +202,7 @@ void USB_MSD_Config(void)
   GPIOA->MODER  &= 0xFCFFFFFF;
   GPIOA->MODER  |= 0x02000000;
   GPIOA->OTYPER |= 0x1000;      // Open-Drain Output
-  __Ctrl(DELAYmS, 100);         // 延时1秒后检测按键状态
+  __Ctrl(DELAYmS, 100);         // check the key state after a 1 second delay
   SCI_CLK_HIGH();
   SCI_DIO_HIGH();
     
@@ -262,7 +262,7 @@ void USB_MSD_Config(void)
   Disk_Init();
 } 
  /******************************************************************************
- ADC_Start: 重新开始ADC扫描采样
+ ADC_Start: restart ADC sampling
 *******************************************************************************/
 void ADC_Start(void)
 {
@@ -275,19 +275,19 @@ void ADC_Start(void)
     PopMenu1_Value[WIN_Posi]= 0;
   }else Dpth = DEPTH[PopMenu1_Value[WIN_Depth]];
    if(PopMenu1_Value[TIM_Base]<2){  
-    __Ctrl(SMPL_ST, INTERLEAVE);                       // 设定交错工作模式
-    __Ctrl(SMPLBUF, (u32)Smpl);                        // 重新设定DMA通道1
+    __Ctrl(SMPL_ST, INTERLEAVE);                       // set the interleaved work mode
+    __Ctrl(SMPLBUF, (u32)Smpl);                        // reset DMA channel 1
     __Ctrl(SMPLNUM, Dpth/2);
   } else {
-    __Ctrl(SMPL_ST, SIMULTANEO);                       // 设定并行工作模式
-    __Ctrl(SMPLBUF, (u32)Smpl);                        // 重新设定DMA通道1
+    __Ctrl(SMPL_ST, SIMULTANEO);                       // set the parallel work mode
+    __Ctrl(SMPLBUF, (u32)Smpl);                        // reset DMA channel 1
     __Ctrl(SMPLNUM, Dpth);
   }  
-  __Ctrl(SMPL_ST, ENABLE);                           // 重新开始扫描采样
+  __Ctrl(SMPL_ST, ENABLE);                           // restart scan sampling
 } 
 
 /*******************************************************************************
- 设置 USB 设备 IO 端口   NewState = ENABLE / DISABLE
+ set the USB device IO port   NewState = ENABLE / DISABLE
 *******************************************************************************/
 void __USB_Port(u8 NewState)
 {
