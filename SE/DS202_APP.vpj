@@ -1,0 +1,324 @@
+<!DOCTYPE Project SYSTEM "http://www.slickedit.com/dtd/vse/10.0/vpj.dtd">
+<Project
+    Version="10.0"
+    VendorName="SlickEdit"
+    TemplateName="Other C/C++"
+    WorkingDir=".">
+    <Config
+        Name="Debug"
+        Type="cpp"
+        DebugCallbackName="gdb"
+        OutputFile="%bdDS202_APP"
+        CompilerConfigName="Latest Version">
+        <Menu>
+            <Target
+                Name="Compile"
+                MenuCaption="&amp;Compile"
+                CaptureOutputWith="ProcessBuffer"
+                OutputExts="*.o"
+                SaveOption="SaveCurrent"
+                RunFromDir="%rw">
+                <Exec CmdLine='cc -c -g %i %defd -o "%bd%n.o" "%f"'/>
+            </Target>
+            <Target
+                Name="Link"
+                MenuCaption="&amp;Link">
+                <Exec CmdLine='cc -g -o "%o" %f %libs'/>
+            </Target>
+            <Target
+                Name="Build"
+                MenuCaption="&amp;Build"
+                CaptureOutputWith="ProcessBuffer"
+                SaveOption="SaveWorkspaceFiles"
+                RunFromDir="%rw">
+                <Exec CmdLine='"%(VSLICKBIN1)vsbuild" build "%w" "%r"'/>
+            </Target>
+            <Target
+                Name="Rebuild"
+                MenuCaption="&amp;Rebuild"
+                CaptureOutputWith="ProcessBuffer"
+                SaveOption="SaveWorkspaceFiles"
+                RunFromDir="%rw">
+                <Exec CmdLine='"%(VSLICKBIN1)vsbuild" rebuild "%w" "%r"'/>
+            </Target>
+            <Target
+                Name="Debug"
+                MenuCaption="&amp;Debug"
+                SaveOption="SaveNone"
+                BuildFirst="1"
+                CaptureOutputWith="ProcessBuffer"
+                RunFromDir="%rw">
+                <Exec CmdLine='vsdebugio -prog "%o"'/>
+            </Target>
+            <Target
+                Name="Execute"
+                MenuCaption="E&amp;xecute"
+                SaveOption="SaveNone"
+                BuildFirst="1"
+                CaptureOutputWith="ProcessBuffer"
+                RunFromDir="%rw">
+                <Exec CmdLine='"%o"'/>
+            </Target>
+        </Menu>
+    </Config>
+    <Config
+        Name="Release"
+        Type="cpp"
+        DebugCallbackName="gdb"
+        OutputFile="%bdDS202_APP"
+        CompilerConfigName="Latest Version">
+        <Menu>
+            <Target
+                Name="Compile"
+                MenuCaption="&amp;Compile"
+                CaptureOutputWith="ProcessBuffer"
+                SaveOption="SaveCurrent"
+                OutputExts="*.o"
+                RunFromDir="%rw">
+                <Exec CmdLine='cc -c -O %i %defd -o "%bd%n.o" "%f"'/>
+            </Target>
+            <Target
+                Name="Link"
+                MenuCaption="&amp;Link">
+                <Exec CmdLine='cc -O -o "%o" %f %libs'/>
+            </Target>
+            <Target
+                Name="Build"
+                MenuCaption="&amp;Build"
+                CaptureOutputWith="ProcessBuffer"
+                SaveOption="SaveWorkspaceFiles"
+                RunFromDir="%rw">
+                <Exec CmdLine='"%(VSLICKBIN1)vsbuild" build "%w" "%r"'/>
+            </Target>
+            <Target
+                Name="Rebuild"
+                MenuCaption="&amp;Rebuild"
+                CaptureOutputWith="ProcessBuffer"
+                SaveOption="SaveWorkspaceFiles"
+                RunFromDir="%rw">
+                <Exec CmdLine='"%(VSLICKBIN1)vsbuild" rebuild "%w" "%r"'/>
+            </Target>
+            <Target
+                Name="Debug"
+                MenuCaption="&amp;Debug"
+                SaveOption="SaveNone"
+                BuildFirst="1"
+                CaptureOutputWith="ProcessBuffer"
+                RunFromDir="%rw">
+                <Exec CmdLine='vsdebugio -prog "%o"'/>
+            </Target>
+            <Target
+                Name="Execute"
+                MenuCaption="E&amp;xecute"
+                SaveOption="SaveNone"
+                BuildFirst="1"
+                CaptureOutputWith="ProcessBuffer"
+                RunFromDir="%rw">
+                <Exec CmdLine='"%o"'/>
+            </Target>
+        </Menu>
+    </Config>
+    <Rules Name="Compile">
+        <Rule
+            InputExts="*.s"
+            OutputExts="*.o"
+            LinkObject="1">
+            <Exec CmdLine='as -o "%bd%n.o" "%f"'/>
+        </Rule>
+    </Rules>
+    <CustomFolders>
+        <Folder
+            Name="Source Files"
+            Filters="*.c;*.C;*.cc;*.cpp;*.cp;*.cxx;*.c++;*.prg;*.pas;*.dpr;*.asm;*.s;*.bas;*.java;*.cs;*.sc;*.e;*.cob;*.html;*.rc;*.tcl;*.py;*.pl;*.d;*.m;*.mm;*.go;*.groovy;*.gsh"
+            GUID="{A8CFBC21-E855-4C2B-3FBF-1FF6150345A9}"></Folder>
+        <Folder
+            Name="Header Files"
+            Filters="*.h;*.H;*.hh;*.hpp;*.hxx;*.h++;*.inc;*.sh;*.cpy;*.if"
+            GUID="{CF0395EE-3760-484E-16D5-F7604EC2F79A}"></Folder>
+        <Folder
+            Name="Resource Files"
+            Filters="*.ico;*.cur;*.dlg"
+            GUID="{4F97A358-7E75-4F0D-41E8-C01CEC9C3599}"/>
+        <Folder
+            Name="Bitmaps"
+            Filters="*.bmp"
+            GUID="{470F0376-0D4D-4BBC-35BB-7AA20324D0BD}"/>
+        <Folder
+            Name="Other Files"
+            Filters=""
+            GUID="{3CD7F613-F2FD-4507-9D94-48D56EBB6185}"></Folder>
+    </CustomFolders>
+    <Files AutoFolders="DirectoryView">
+        <Folder Name="../ALL">
+            <Folder Name="Inc">
+                <F N="../ALL/Inc/BIOS.h"/>
+                <F N="../ALL/Inc/Disk.h"/>
+                <F N="../ALL/Inc/Draw.h"/>
+                <F N="../ALL/Inc/Drive.h"/>
+                <F N="../ALL/Inc/DS202V2_0.h"/>
+                <F N="../ALL/Inc/FAT12.h"/>
+                <F N="../ALL/Inc/File.h"/>
+                <F N="../ALL/Inc/Flash.h"/>
+                <F N="../ALL/Inc/Func.h"/>
+                <F N="../ALL/Inc/I2C.h"/>
+                <F N="../ALL/Inc/Ident.h"/>
+                <F N="../ALL/Inc/Interrupt.h"/>
+                <F N="../ALL/Inc/LCD.h"/>
+                <F N="../ALL/Inc/Menu.h"/>
+                <F N="../ALL/Inc/Process.h"/>
+                <F N="../ALL/Inc/stm32f30x_conf.h"/>
+                <F N="../ALL/Inc/TouchPad.h"/>
+                <F N="../ALL/Inc/TP_Upgrade.h"/>
+                <F N="../ALL/Inc/USB_bot.h"/>
+                <F N="../ALL/Inc/USB_conf.h"/>
+                <F N="../ALL/Inc/USB_desc.h"/>
+                <F N="../ALL/Inc/USB_istr.h"/>
+                <F N="../ALL/Inc/USB_prop.h"/>
+                <F N="../ALL/Inc/USB_pwr.h"/>
+                <F N="../ALL/Inc/USB_scsi.h"/>
+                <F N="../ALL/Inc/Version.h"/>
+            </Folder>
+            <Folder Name="Src">
+                <F N="../ALL/Src/DFU_Bios.s"/>
+                <F N="../ALL/Src/Disk.c"/>
+                <F N="../ALL/Src/Display.s"/>
+                <F N="../ALL/Src/Draw.c"/>
+                <F N="../ALL/Src/Drive.c"/>
+                <F N="../ALL/Src/FAT12.c"/>
+                <F N="../ALL/Src/FAT12.h"/>
+                <F N="../ALL/Src/Files.c"/>
+                <F N="../ALL/Src/Flash.c"/>
+                <F N="../ALL/Src/Func.c"/>
+                <F N="../ALL/Src/I2C.c"/>
+                <F N="../ALL/Src/Ident.o"/>
+                <F N="../ALL/Src/Interrupt.c"/>
+                <F N="../ALL/Src/LCD.c"/>
+                <F N="../ALL/Src/LCD_9341_Drv.c"/>
+                <F N="../ALL/Src/Main.c"/>
+                <F N="../ALL/Src/Menu.c"/>
+                <F N="../ALL/Src/Option.h"/>
+                <F N="../ALL/Src/Process.c"/>
+                <F N="../ALL/Src/Startup.s"/>
+                <F N="../ALL/Src/TouchPad.c"/>
+                <F N="../ALL/Src/USB_bot.c"/>
+                <F N="../ALL/Src/USB_desc.c"/>
+                <F N="../ALL/Src/USB_istr.c"/>
+                <F N="../ALL/Src/USB_prop.c"/>
+                <F N="../ALL/Src/USB_pwr.c"/>
+                <F N="../ALL/Src/USB_scsi.c"/>
+            </Folder>
+        </Folder>
+        <Folder Name="../Libraries">
+            <Folder Name="CMSIS">
+                <Folder Name="Device">
+                    <Folder Name="Include">
+                        <F N="../Libraries/CMSIS/Device/Include/arm_common_tables.h"/>
+                        <F N="../Libraries/CMSIS/Device/Include/arm_math.h"/>
+                        <F N="../Libraries/CMSIS/Device/Include/core_cm0.h"/>
+                        <F N="../Libraries/CMSIS/Device/Include/core_cm3.h"/>
+                        <F N="../Libraries/CMSIS/Device/Include/core_cm4.h"/>
+                        <F N="../Libraries/CMSIS/Device/Include/core_cm4_simd.h"/>
+                        <F N="../Libraries/CMSIS/Device/Include/core_cmFunc.h"/>
+                        <F N="../Libraries/CMSIS/Device/Include/core_cmInstr.h"/>
+                        <F N="../Libraries/CMSIS/Device/Include/core_sc000.h"/>
+                        <F N="../Libraries/CMSIS/Device/Include/core_sc300.h"/>
+                    </Folder>
+                    <Folder Name="STM32F30x">
+                        <Folder Name="Include">
+                            <F N="../Libraries/CMSIS/Device/STM32F30x/Include/stm32f30x.h"/>
+                            <F N="../Libraries/CMSIS/Device/STM32F30x/Include/system_stm32f30x.h"/>
+                        </Folder>
+                        <Folder Name="Source">
+                            <F N="../Libraries/CMSIS/Device/STM32F30x/Source/startup_stm32f30x.s"/>
+                            <F N="../Libraries/CMSIS/Device/STM32F30x/Source/system_stm32f30x.c"/>
+                        </Folder>
+                    </Folder>
+                </Folder>
+                <Folder Name="Include">
+                    <F N="../Libraries/CMSIS/Include/arm_common_tables.h"/>
+                    <F N="../Libraries/CMSIS/Include/arm_math.h"/>
+                    <F N="../Libraries/CMSIS/Include/core_cm0.h"/>
+                    <F N="../Libraries/CMSIS/Include/core_cm3.h"/>
+                    <F N="../Libraries/CMSIS/Include/core_cm4.h"/>
+                    <F N="../Libraries/CMSIS/Include/core_cm4_simd.h"/>
+                    <F N="../Libraries/CMSIS/Include/core_cmFunc.h"/>
+                    <F N="../Libraries/CMSIS/Include/core_cmInstr.h"/>
+                    <F N="../Libraries/CMSIS/Include/core_sc000.h"/>
+                    <F N="../Libraries/CMSIS/Include/core_sc300.h"/>
+                </Folder>
+            </Folder>
+            <Folder Name="STM32_USB-FS-Device_Driver">
+                <Folder Name="inc">
+                    <F N="../Libraries/STM32_USB-FS-Device_Driver/inc/usb_core.h"/>
+                    <F N="../Libraries/STM32_USB-FS-Device_Driver/inc/usb_def.h"/>
+                    <F N="../Libraries/STM32_USB-FS-Device_Driver/inc/usb_init.h"/>
+                    <F N="../Libraries/STM32_USB-FS-Device_Driver/inc/usb_int.h"/>
+                    <F N="../Libraries/STM32_USB-FS-Device_Driver/inc/USB_lib.h"/>
+                    <F N="../Libraries/STM32_USB-FS-Device_Driver/inc/usb_mem.h"/>
+                    <F N="../Libraries/STM32_USB-FS-Device_Driver/inc/usb_mem1.h"/>
+                    <F N="../Libraries/STM32_USB-FS-Device_Driver/inc/usb_regs.h"/>
+                    <F N="../Libraries/STM32_USB-FS-Device_Driver/inc/usb_sil.h"/>
+                    <F N="../Libraries/STM32_USB-FS-Device_Driver/inc/usb_type.h"/>
+                </Folder>
+                <Folder Name="src">
+                    <F N="../Libraries/STM32_USB-FS-Device_Driver/src/usb_core.c"/>
+                    <F N="../Libraries/STM32_USB-FS-Device_Driver/src/usb_init.c"/>
+                    <F N="../Libraries/STM32_USB-FS-Device_Driver/src/usb_int.c"/>
+                    <F N="../Libraries/STM32_USB-FS-Device_Driver/src/usb_mem.c"/>
+                    <F N="../Libraries/STM32_USB-FS-Device_Driver/src/usb_regs.c"/>
+                    <F N="../Libraries/STM32_USB-FS-Device_Driver/src/usb_sil.c"/>
+                </Folder>
+            </Folder>
+            <Folder Name="STM32F30x_StdPeriph_Driver">
+                <Folder Name="inc">
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_adc.h"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_can.h"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_comp.h"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_crc.h"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_dac.h"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_dbgmcu.h"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_dma.h"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_exti.h"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_flash.h"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_gpio.h"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_i2c.h"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_iwdg.h"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_misc.h"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_opamp.h"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_pwr.h"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_rcc.h"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_rtc.h"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_spi.h"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_syscfg.h"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_tim.h"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_usart.h"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/inc/stm32f30x_wwdg.h"/>
+                </Folder>
+                <Folder Name="src">
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_adc.c"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_can.c"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_comp.c"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_crc.c"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_dac.c"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_dbgmcu.c"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_dma.c"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_exti.c"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_flash.c"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_gpio.c"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_i2c.c"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_iwdg.c"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_misc.c"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_opamp.c"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_pwr.c"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_rcc.c"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_rtc.c"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_spi.c"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_syscfg.c"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_tim.c"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_usart.c"/>
+                    <F N="../Libraries/STM32F30x_StdPeriph_Driver/src/stm32f30x_wwdg.c"/>
+                </Folder>
+            </Folder>
+        </Folder>
+    </Files>
+</Project>
